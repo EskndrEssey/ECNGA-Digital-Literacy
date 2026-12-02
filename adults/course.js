@@ -34,6 +34,10 @@ wslide(1, 'Computer words', `Match each word to its meaning.`,
   W.match('Words and meanings', [['Icon','A small picture you click'],['File','A saved letter or photo'],['Folder','Holds files together'],['Browser','A program to visit websites'],['Link','Takes you to another page']]),
   `Say each word out loud. New words feel easier when you say them.`, '🗣️ Try this');
 
+vslide(1, 'Parts of a browser window', `Look at the picture. Every browser has the same parts.<ul><li>The <b>address bar</b> at the top shows the name of the website.</li><li>The <b>padlock</b> 🔒 means the connection is private. It does <b>not</b> mean the site is honest.</li><li>The <b>search box</b> is where you type what you want to find.</li><li>The <b>tabs</b> let you keep many pages open.</li></ul>`,
+  PH.win('www.example-school.org', `<div style="font-size:1.4em;font-weight:800;margin-bottom:6px">Example School Library</div><div style="background:#f1f3f8;border-radius:999px;padding:8px 16px;margin:8px 0">🔍 Search for a book…</div><div class="btn">Search</div><div>📚 New books · 🧒 Kids corner · 📅 Events</div>`, {url:'good'}),
+  `Always read the address bar before you type anything private.`, '🔎 Read the address', 'A browser window. This website is made up for teaching.');
+
 slide(1, 'The internet, browsers and search engines', `The <b>internet</b> connects computers all over the world. A <b>browser</b> (Chrome, Edge, Safari) is the program that lets you visit websites. A <b>search engine</b> (like Google) finds websites for you.`, ['🌍','🧭','🔎','🌐','🔗','📰'], `A website address is like a street address. A search engine is like asking at an information desk.`, '🏠 Think of it like this');
 
 wslide(1, 'How to search', `Reveal each step and try it on your computer.`,
@@ -90,6 +94,18 @@ wslide(2, 'Meet the AI assistants', `There is not just one AI. Match each tool t
 wslide(2, 'Types of AI tools', `AI is more than chat. Match the job to the kind of tool.`,
   W.match('Job and tool type', [['Make a picture from words','Image generation'],['Turn speech into text','Voice and audio AI'],['Change English to another language','Translation AI'],['Draft a slide outline','Productivity AI'],['Find and summarize information','Research AI']]),
   `Others include video creation and AI-powered search.`, '🎬 There is more');
+
+vslide(2, 'A weak prompt and a strong prompt', `The same assistant gives very different answers. The difference is <b>your instructions</b>.<ul><li><b>Weak:</b> short and vague. The answer is generic.</li><li><b>Strong:</b> says who it is for, what you want, and how it should look.</li><li>If the answer is not right, <b>reply and ask for a change</b>. It is a conversation.</li></ul>`,
+  PH.ai([{u:1,t:'<b>Weak:</b> write about a meeting'},{t:'Meetings are gatherings where people discuss topics…'}]) + '<div style="height:12px"></div>' + PH.ai([{u:1,t:'<b>Strong:</b> Write a friendly 5-line email to my church team. Remind them the meeting is Saturday at 10 AM in the hall. Ask them to bring chairs.'},{t:'Hello team, a quick reminder that we meet this Saturday at 10 AM in the hall. Please bring a chair if you can. Thank you!'}]),
+  `Check every answer yourself before you use it. AI can make mistakes.`, '✅ Always check', 'Made-up examples of a prompt and a reply');
+
+wslide(1, 'Spot the fake email', `Practice on a real-looking scam email. <b>Tap the underlined parts.</b>`,
+  W.spot('Find the red flags', PH.email(`${fl(0,'Bank Security Team &lt;alerts@bank-verify.example&gt;')}`, `${fl(1,'Action required: account suspended')}`, `Dear customer,<br>Your account is suspended. ${fl(2,'Confirm your PIN and card number')} to restore access.<br><span class="btn">Restore access</span><br><small>${fl(3,'Sent to many people: no name used')}</small>`, {url:'bad', lock:false}), [
+    ['Sender does not match.','The address is not from the bank\'s real website.'],
+    ['Pressure.','"Suspended" is meant to make you rush.'],
+    ['Asks for private details.','A bank never asks for your PIN or full card number by email.'],
+    ['No personal name.','"Dear customer" is a sign of a mass message.']], {cap:'A made-up email for teaching.'}),
+  `When unsure, call the number printed on your bank card.`, '☎️ Call the card number');
 
 wslide(2, 'Writing a good prompt', `A good prompt says <b>what you want</b>, <b>who it is for</b> and <b>how you want it</b>. Which prompt is better?`,
   W.sorter('Good or weak prompt?', [{n:'✅ Good prompt',c:'#23a455'},{n:'🤷 Too vague',c:'#e0344f'}], [

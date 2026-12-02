@@ -17,6 +17,10 @@ chap(1, `Touch, swipe, call, save a contact, send a text, make words bigger and 
 
 slide(1, 'Your phone: buttons and screen', `The screen is the main control. On the side there is a <b>power button</b> and <b>volume buttons</b>.<br><br>Press the power button to wake the screen. Then unlock with your <b>face</b>, <b>fingerprint</b> or <b>code</b>.`, ['📱','🔘','🔊','🔓','👆','⚡'], `Touch gently, like touching paper. You do not need to press hard.`, '👆 Gentle touch');
 
+vslide(1, 'Your home screen', `This is the first thing you see after you unlock the phone. Every phone has the same parts.<ul><li><b>The top strip</b> shows the time, the signal bars and the battery.</li><li><b>Icons</b> are small pictures. Each one opens an <b>app</b> (a program).</li><li><b>The bottom row</b> holds your most-used apps: Phone, Messages, Internet and Camera.</li><li>Tap an icon <b>once</b> to open the app. To leave an app, go Home.</li></ul>`,
+  PH.phones(PH.home([['📞','Phone'],['💬','Messages'],['📷','Camera'],['🖼️','Photos'],['🗺️','Maps'],['▶️','YouTube'],['⚙️','Settings'],['🕒','Clock'],['💚','WhatsApp'],['📅','Calendar'],['🔦','Torch'],['🛒','Store']])),
+  `Your phone may show different pictures. The jobs are the same.`, '👀 Look at your own phone', 'Example home screen');
+
 wslide(1, 'Touch words', `Match each touch word to what you do.`,
   W.match('Touch and action', [['Tap','Touch quickly once'],['Swipe','Slide your finger lightly'],['Scroll','Slide up or down to move a page'],['Pinch','Two fingers together or apart to zoom']]),
   `Use the pad of your finger, not your fingernail.`, '👆 Tip');
@@ -67,6 +71,10 @@ wslide(2, 'WhatsApp: messages and voice notes', `WhatsApp is a free app that use
   W.steps('💬 Using WhatsApp', ['Tap the green <b>WhatsApp</b> icon.','Tap <b>Chats</b>, then the <b>new chat</b> button. Choose a person.','Type in the box and tap the <b>send arrow</b>.','<b>Voice note:</b> touch and hold the <b>microphone</b>, speak, then let go.']),
   `Slide your finger left while holding the microphone to cancel a voice note.`, '🎤 Voice note tip');
 
+vslide(2, 'What a WhatsApp chat looks like', `A chat is a conversation with one person or a group, like a family.<ul><li><b>Your messages</b> are on the right. <b>Their messages</b> are on the left.</li><li>One grey tick means <b>sent</b>. Two ticks mean <b>delivered</b>. Two blue ticks mean <b>read</b>.</li><li>The <b>microphone</b> next to the box records a voice note.</li><li>The <b>📞 and 📹 icons</b> at the top start a call or a video call.</li></ul>`,
+  PH.phones(PH.chat('Daughter 💛', [{t:'Hi Mama, are you free to talk tonight?'},{t:'Yes! After dinner. 😊 ✓✓', me:1},{t:'🎤 Voice note 0:12'},{t:'Perfect, I will video call you at 7. ✓✓', me:1}], {sub:'online', when:'Today'})),
+  `Voice notes are good when typing is slow. Just talk.`, '🎤 Try it', 'Example chat. Names are made up.');
+
 wslide(2, 'WhatsApp video call', `See your family while you talk. Reveal each step.`,
   W.steps('📹 Video call', ['Open the chat with the person.','Tap the <b>video camera</b> icon at the top.','Hold the phone at <b>eye level</b>. Keep your finger off the camera.','Tap the <b>red button</b> to end.']),
   `If the picture freezes, check that you are on Wi-Fi.`, '📶 Check Wi-Fi');
@@ -86,6 +94,9 @@ wslide(2, 'Search with your voice', `You can speak to your phone instead of typi
 wslide(2, 'YouTube and Maps', `Match each app to its job.`,
   W.match('App and job', [['▶️ YouTube','Watch videos on any subject'],['🗺️ Maps','Find a place and directions'],['💬 WhatsApp','Free messages and video calls'],['📷 Camera','Take photos and videos']]),
   `In YouTube, tap the magnifying glass and say or type what you want to see.`, '🔎 Search in YouTube');
+
+vslide(2, 'What Maps looks like', `Maps shows where you are and how to reach a place.<ul><li>The <b>blue dot</b> is you.</li><li>The <b>red pin</b> is the place you want to reach.</li><li>The <b>blue line</b> is the route to follow.</li><li>The box at the bottom tells you the <b>time</b> and <b>distance</b>.</li></ul>`,
+  PH.phones(PH.maps()), `You can ask for walking, bus or car directions.`, '🚌 Other ways to travel', 'Example map');
 
 wslide(2, 'Using Maps', `Find a place and get directions.`,
   W.steps('🗺️ Maps in 4 steps', ['Open <b>Maps</b>.','Tap the <b>search box</b> and type a place, like <b>Everett Public Library</b>.','Tap <b>Directions</b>. Choose the car or the walking person.','The <b>blue dot</b> is you. Follow the line.']),
@@ -120,6 +131,41 @@ add(Object.assign({ch:2}, handout(2, {ch:2, title:'Messages, Photos and Everyday
 chap(3, `Scams are common, and you are smart to learn about them. Learn the three words that protect you: Stop, Check, Call.`, ['Scam signs','Stop, Check, Call','Passwords and locks','Updates and permissions','When things go wrong']);
 
 slide(3, 'Why scammers call and text', `Scammers pretend to be a bank, a government office, a relative or a prize company. They want your <b>money</b>, <b>passwords</b> or <b>codes</b>.<br><br>This happens to many careful people. It is <b>not your fault</b>.`, ['📞','💬','🎭','💵','🔐','🛡️'], `Real banks and government offices never ask for passwords or codes by phone or text.`, '🏦 Remember');
+
+wslide(3, 'Scam text: the package', `Read this text. It looks real, but it is a scam. <b>Tap the underlined parts</b> to find the red flags.`,
+  W.spot('Find the red flags', PH.sms('+1 (555) 013 2299', [{t:`${fl(0,'DELIVERY NOTICE')}: Your package could not be delivered. ${fl(1,'Pay a $1.99 fee')} at <u>${fl(2,'post-redeliver-help.com/pay')}</u> ${fl(3,'within 12 hours')} or it will be returned.`}], {tag:'SCAM EXAMPLE', when:'Text message · Today 2:07 PM'}), [
+    ['No name.','It does not say who it is from, only a phone number you do not know.'],
+    ['A small fee.','The fee is tiny so you do not worry. The real aim is your card number.'],
+    ['A strange link.','Real companies use their own address. This one is made up to look official.'],
+    ['A hurry.','"12 hours" is meant to stop you from thinking.']]),
+  `A real delivery company has your tracking number. Open the company app yourself, never the link.`, '📦 Check safely');
+
+wslide(3, 'Scam text: your bank', `Scammers copy the look of a bank. <b>Tap the underlined parts.</b>`,
+  W.spot('Find the red flags', PH.sms('88224', [{t:`${fl(0,'ALERT')}: ${fl(1,'Unusual sign-in')} on your account. Reply with the ${fl(2,'6-digit code')} we sent you to confirm it was you, or your account will be ${fl(3,'locked')}.`}], {tag:'SCAM EXAMPLE', when:'Text message · Today 10:15 AM'}), [
+    ['Scary words.','"Alert" and "unusual sign-in" are made to frighten you.'],
+    ['It never says which bank.','Your real bank uses your name and the name of the bank.'],
+    ['It asks for a code.','A code is the key to your account. Banks never ask you to read it back.'],
+    ['A threat.','"Locked" is a pressure tactic.']]),
+  `The code is sent to <b>you</b>. If someone asks for it, they are trying to enter your account right now.`, '🔑 Never share a code');
+
+wslide(3, 'Scam on WhatsApp: "Hi Grandma"', `This one hurts because it uses love. <b>Tap the underlined parts.</b>`,
+  W.spot('Find the red flags', PH.chat('+1 (555) 014 7731', [{t:`Hi ${fl(0,'Grandma')}, ${fl(1,'it is me, I got a new number')}. Please save it. 😊`},{t:`I am in trouble. I need ${fl(2,'$800 today')} for a bill. ${fl(3,'Please do not tell Mom or Dad.')}`},{t:`You can pay with ${fl(4,'gift cards')}, it is fastest.`}], {tag:'SCAM EXAMPLE', sub:'not in your contacts'}), [
+    ['No real name.','The scammer lets YOU guess who they are, then pretends to be that child.'],
+    ['"New number".','This explains why the number is unknown. Call the old number you already have.'],
+    ['Money, fast.','A real family emergency still gives you time to check.'],
+    ['A secret.','Scammers want to stop you from asking family. Always ask family.'],
+    ['Gift cards.','No real bill is paid with gift cards. Only scammers ask for them.']]),
+  `A good test: ask a question only the real person would know, or call them on the number you already have.`, '🧪 Test them');
+
+vslide(3, 'Scam phone call', `Scammers can make any name appear on your screen. This is called <b>spoofing</b>. A caller may say things like these:<ul><li>"This is the government. There is a problem with your tax or your benefits."</li><li>"Your bank card was used in another state."</li><li>"Your computer has a virus. I am from technical support."</li><li>"Do not hang up. Do not tell anyone."</li></ul><b>Real offices send letters first and never demand payment on the phone.</b>`,
+  PH.phones(PH.call('Government Office', 'mobile', {icon:'🏛️', tag:'SCAM EXAMPLE'}), PH.call('Your Bank', 'Fraud Department', {icon:'🏦', tag:'SCAM EXAMPLE'})),
+  `You can simply hang up. Then call the real number from your card, your bill or the official website.`, '☎️ Hang up and call back', 'The name on the screen can be faked');
+
+vslide(3, 'Scary pop-up warnings', `Sometimes a box appears while you read a website. It says your phone has a virus and gives a number to call.<ul><li>It is an <b>advertisement made to scare you</b>. Your phone has not been scanned.</li><li>A real warning never gives you a phone number to call.</li><li>Do not tap the button. Do not call the number.</li><li><b>Close it:</b> tap the X, or close the browser and open it again.</li></ul>`,
+  PH.phones(PH.pop('⚠️ VIRUS DETECTED!', 'Your phone is damaged. Call <b>1-800-555-0142</b> now.', 'CLEAN NOW', {tag:'SCAM EXAMPLE'})),
+  `If you tapped it, do not enter anything. Tell your helper.`, '🙋 Tell a helper', 'Fake pop-up warning');
+
+slide(3, 'How scammers want to be paid', `Look at the way they ask for money. It tells you a lot.<ul><li><b>Gift cards</b> (Google Play, Apple, store cards): no real office accepts them.</li><li><b>Wire transfers</b> or <b>money apps</b> to a stranger.</li><li><b>Cryptocurrency</b> or a Bitcoin machine.</li><li><b>Cash</b> by mail or handed to a "courier" at your door.</li></ul>These ways are hard to trace and hard to take back. That is why scammers choose them.`, ['🎁','💸','🪙','✉️','🚪','🛑'], `If anyone asks you to pay in one of these ways, stop. It is a scam.`, '🛑 Rule of thumb');
 
 wslide(3, 'Real or scam?', `Look at each message or call. What would you do?`,
   W.sorter('Real or scam?', [{n:'🚫 Scam',c:'#e0344f'},{n:'✅ Probably real',c:'#23a455'},{n:'🙋 Ask my helper',c:'#e09b00'}], [
@@ -157,6 +203,8 @@ wslide(3, 'Check app permissions', `Apps ask to use your camera, location or con
 wslide(3, 'When something goes wrong', `Stay calm. Match the problem to the first step.`,
   W.match('Problem and first step', [['Lost phone','Use Find My (iPhone) or Find My Device (Android) on another device'],['Tapped a scam link','Turn on airplane mode, do not type anything, tell a helper'],['Gave a code or money','Call the bank on the official number at once'],['Frozen screen','Hold the power button and restart'],['Strange charge','Call your bank and check subscriptions']]),
   `You are never in trouble for asking for help.`, '🤝 Ask');
+
+slide(3, 'If you were scammed: who to call', `It can happen to anyone. Acting <b>fast</b> helps.<ul><li><b>Your bank or card company:</b> call the number on the back of your card. Ask them to stop payments.</li><li><b>Report it:</b> reportfraud.ftc.gov or 1-877-382-4357 (Federal Trade Commission).</li><li><b>AARP Fraud Watch Helpline:</b> 1-877-908-3360, free for everyone.</li><li><b>Change passwords</b> you may have shared.</li><li>Tell a <b>family member you trust</b>. Do not be ashamed.</li></ul>`, ['🏦','📞','🔑','👨‍👩‍👧','🛡️','💚'], `Check phone numbers on the official websites before you call. Ask your helper to do it with you.`, '✅ Do it with a helper');
 
 wslide(3, 'Your safety checkup', `Tap each one when you have done it with your helper.`,
   W.check('Phone safety checkup', ['I have a <b>screen lock</b> and I remember it.','I checked <b>permissions</b> for two apps.','I checked for an <b>update</b>.','I turned off one <b>notification</b> I do not need.','I know how to <b>block and report</b> a number.','I wrote my <b>three trusted contacts</b> on the handout.']),

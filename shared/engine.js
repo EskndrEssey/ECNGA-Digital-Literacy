@@ -97,6 +97,7 @@ function render(n, dir = 1){
     h = `<section class="slide ${s.lay || ''} ${dir < 0 ? 'back' : ''}"><div class="art">${art}</div><div class="txt"><span class="kick">${c.icon} ${c.n}</span><h1>${s.title}</h1><div class="body">${s.text || ''}</div>${s.tip ? `<div class="tip"><span class="tl">${s.tipT || '💡 Good to know'}</span>${s.tip}</div>` : ''}</div></section>`;
   }
   $('#stage').innerHTML = h;
+  armReveal();
   if (s.init){ try { s.init($('#stage .art') || $('#stage'), ctx); } catch (e){ console.error(e); } }
   $('#prev').disabled = cur === 0;
   $('#next').textContent = cur === S.length - 1 ? UI.again : UI.next;
@@ -107,7 +108,21 @@ function render(n, dir = 1){
   window.scrollTo(0, 0);
 }
 function go(n){ render(n, n >= cur ? 1 : -1); }
-function next(){ if (cur === S.length - 1) go(0); else go(cur + 1); }
+/* Teacher mode: bullets and the tip appear one press at a time, so the teacher sets the pace */
+function revealables(){ return [...document.querySelectorAll('#stage .txt .body li, #stage .txt .tip')].filter(x => x.dataset.hid === '1'); }
+function armReveal(){
+  if (!document.documentElement.classList.contains('present')) return;
+  document.querySelectorAll('#stage .txt .body li, #stage .txt .tip').forEach(x => { x.dataset.hid = '1'; x.classList.add('hid'); });
+}
+function revealOne(){ const r = revealables(); if (!r.length) return false; r[0].dataset.hid = '0'; r[0].classList.remove('hid'); return true; }
+function togglePresent(on){
+  const h = document.documentElement; on = on === undefined ? !h.classList.contains('present') : on;
+  h.classList.toggle('present', on); $('#pres').classList.toggle('on', on);
+  $('#pres').innerHTML = on ? '✕ <span>Exit teacher mode</span>' : '🎬 <span>Teacher mode</span>';
+  try { if (on && !document.fullscreenElement) document.documentElement.requestFullscreen(); if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e){}
+  render(cur);
+}
+function next(){ if (revealOne()) return; if (cur === S.length - 1) go(0); else go(cur + 1); }
 function prev(){ if (cur > 0) go(cur - 1); }
 
 /* read aloud */
@@ -154,6 +169,7 @@ function start(){
   $('#next').onclick = next;
   $('#prev').onclick = prev;
   $('#menuBtn').onclick = openMenu;
+  $('#pres').onclick = () => togglePresent();
   $('#menu').onclick = e => { if (e.target.id === 'menu') closeMenu(); };
   if (!('speechSynthesis' in window) || COURSE.noSpeak) $('#say').style.display = 'none';
   $('#say').onclick = speak;
@@ -166,6 +182,10 @@ function start(){
     const t = e.target.tagName;
     if (t === 'INPUT' || t === 'TEXTAREA') return;
     if (e.key === 'Escape') closeMenu();
+    if (e.key === 'p' || e.key === 'P') togglePresent();
+    if (e.key === 'f' || e.key === 'F'){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (er){} }
+    if (e.key === 'b' || e.key === 'B') document.body.classList.toggle('blank');
+    if (document.documentElement.classList.contains('present') && (e.key === ' ' || e.key === 'Enter') && t !== 'BUTTON'){ e.preventDefault(); next(); }
     if (!$('#menu').hidden) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
@@ -175,4 +195,5 @@ function start(){
   if (m) n = +m[1] - 1;
   else { try { n = +(localStorage.getItem(KEY) || 0); } catch (e){} }
   render(n);
+  if (/[?&]present/.test(location.search)) togglePresent(true);
 }

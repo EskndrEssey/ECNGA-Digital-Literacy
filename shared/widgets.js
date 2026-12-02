@@ -273,6 +273,44 @@ function certSlide(ch, o){
   };
 }
 
+
+/* ---------- Mock-ups: phone screens, browser windows, emails, chats ---------- */
+const PH = {
+  frame(inner, o = {}){ return `<div class="ph ${o.cls || ''}">${o.tag ? `<div class="ex ${o.ok ? 'ok' : ''}">${o.tag}</div>` : ''}<div class="scr"><div class="sb"><span>${o.time || '9:41'}</span><span>📶 🔋</span></div>${inner}</div></div>`; },
+  sms(name, msgs, o = {}){ return PH.frame(`<div class="hd">${name}${o.sub ? `<small>${o.sub}</small>` : ''}</div><div class="msgs">${o.when ? `<div class="ts">${o.when}</div>` : ''}${msgs.map(m => `<div class="b ${m.me ? 'me' : ''}">${m.t}</div>`).join('')}</div>`, o); },
+  chat(name, msgs, o = {}){ return PH.sms(name, msgs, Object.assign({cls: 'wa'}, o)); },
+  call(name, sub, o = {}){ return PH.frame(`<div class="call"><div class="sub">${o.top || 'incoming call'}</div><div class="av">${o.icon || '👤'}</div><div class="nm">${name}</div><div class="sub">${sub}</div><div class="btns"><i class="r">📵</i><i class="g">📞</i></div></div>`, Object.assign({time: '2:07'}, o)); },
+  pop(title, text, btn, o = {}){ return PH.frame(`<div class="popbg"><div class="pop"><b>${title}</b>${text}<div class="go">${btn}</div></div></div>`, o); },
+  home(apps, o = {}){ return PH.frame(`<div class="home"><div class="grid">${apps.map(a => `<div><span>${a[0]}</span>${a[1]}</div>`).join('')}</div><div class="dock">${(o.dock || ['📞','💬','🌐','📷']).join('')}</div></div>`, o); },
+  maps(o = {}){ return PH.frame(`<div class="map"><div class="search">🔍 Everett Public Library</div><div class="rt"></div><div class="you"></div><div class="pin">📍</div></div><div class="card">Everett Public Library<br><small style="font-weight:500;color:#666">12 min · 3.1 miles · by car</small></div>`, o); },
+  phones(...list){ return `<div class="phones">${list.join('')}</div>`; },
+  win(url, inner, o = {}){ return `<div class="mk"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url ${o.url || ''}">${o.lock === false ? '⚠️ ' : '🔒 '}${url}</div></div><div class="pg">${inner}</div></div>`; },
+  email(from, subj, body, o = {}){ return PH.win(o.addr || 'mail.example.com', `<div class="em"><span>From</span>${from}</div><div class="em"><span>Subject</span><b>${subj}</b></div><div style="padding-top:10px">${body}</div>`, {url: o.url, lock: o.lock}); },
+  ai(msgs){ return PH.win('assistant.example.com', msgs.map(m => `<div class="bub ${m.u ? 'u' : 'a'}">${m.t}</div>`).join('')); }
+};
+const fl = (i, t) => `<mark class="fl" data-i="${i}">${t}</mark>`;
+
+/* tap the highlighted parts of a mock scam message to find the red flags */
+W.spot = function(title, mock, flags, o = {}){
+  return {
+    lay: 'spotl',
+    art: `<div class="wgt">${title}</div><div class="spotwrap spot">${mock}<div class="flags"><h4>🚩 Red flags</h4><div class="count"></div>${flags.map((f, i) => `<div class="f" data-i="${i}"><b>${f[0]}</b> ${f[1]}</div>`).join('')}<button class="all">Show all</button></div></div><div class="shot-cap">${o.cap || 'Teaching example. Tap the underlined parts.'}</div>`,
+    init(el){
+      const n = flags.length, cnt = el.querySelector('.count'); let found = new Set();
+      const upd = () => { cnt.textContent = found.size >= n ? `🏆 Found all ${n}!` : `Found ${found.size} of ${n}. Tap the underlined parts.`; };
+      const on = i => { found.add(i); el.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add('on')); upd(); };
+      el.querySelectorAll('.fl').forEach(m => m.onclick = () => on(+m.dataset.i));
+      el.querySelector('.all').onclick = () => flags.forEach((_, i) => on(i));
+      upd();
+    }
+  };
+};
+
+/* a picture slide: any HTML mock-up on the left, text on the right */
+function vslide(ch, title, text, mock, tip, tipT, cap){
+  add({ch, title, text, tip, tipT, art: () => `<div style="width:100%">${mock}</div>` + (cap ? `<div class="shot-cap">${cap}</div>` : '')});
+}
+
 /* ---------- slide shorthands ---------- */
 function slide(ch, title, text, pic, tip, tipT){
   add({ch, title, text, tip, tipT, art: () => scene(pic[0], pic.slice(1))});

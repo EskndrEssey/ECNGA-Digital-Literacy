@@ -72,9 +72,25 @@ wslide(2, 'Strong passwords', `Long beats complicated. A passphrase of <b>four r
     {t:'tiger-cloud-pencil-seven-drum', b:0, why:'Long and random.'}]),
   `Never use your real passwords in class activities.`, '🔑 Tip');
 
+vslide(2, 'What 2-step verification looks like', `After you type your password, the site sends a <b>one-time code</b> to your phone. You type it to prove it is you.<ul><li>The code works <b>once</b> and for a few minutes.</li><li>A thief with your password still cannot get in.</li><li><b>Never</b> read the code to anyone who calls or messages you. Real companies never ask.</li></ul>`,
+  PH.phones(PH.sms('MySchool', [{t:'Your code is <b>482 917</b>. It expires in 10 minutes. Do not share it with anyone.'}], {tag:'REAL EXAMPLE', ok:1, when:'Text message · Now'})),
+  `If you get a code you did not ask for, someone may be trying to enter your account. Change your password.`, '⚠️ Unexpected code?', 'A made-up code message');
+
 wslide(2, 'Turn on 2-step verification', `<b>2FA</b> means that even if someone steals your password, they still need a second step, like a code from your phone. Turn it on for your <b>email first</b>.`,
   W.steps('🔐 2-step verification', ['Open your account and tap <b>Settings</b>, then <b>Security</b>.','Choose <b>2-Step Verification</b>.','Pick an <b>authenticator app</b> or a text code.','Save the <b>backup codes</b> somewhere safe, with a trusted adult if needed.']),
   `Never give a verification code to anyone, even if they say they are from the company.`, '⚠️ Never share codes');
+
+wslide(2, 'Anatomy of a phishing email', `Phishing emails copy real companies. <b>Tap the underlined parts</b> to find the red flags.`,
+  W.spot('Find the red flags', PH.email(`${fl(0,'support@acc0unt-secure.example')}`, `${fl(1,'URGENT: your account will be closed')}`, `Dear user,<br>We noticed a problem. ${fl(2,'Verify your password within 24 hours')} or lose access.<br><span class="btn">Verify now</span><br><small>${fl(3,'http://secure-login.account-check.example/verify')}</small>`, {url:'bad', lock:false}), [
+    ['A fake sender.','Look closely: "acc0unt" uses a zero. Real senders use the real company name.'],
+    ['Panic words.','Urgent, closed, locked. Scammers want you to act before you think.'],
+    ['Asks for a password.','No real company asks you to send or confirm a password by email.'],
+    ['A strange link.','The address does not match the company. Hover over a link to see where it goes.']], {cap:'A made-up phishing email for teaching.'}),
+  `Do not click. Open the real app or website yourself and check from there.`, '🎣 Do not bite');
+
+vslide(2, 'Look-alike web addresses', `Fake sites copy the look of real ones. The <b>address</b> is where they slip up.<ul><li>Letters swapped: <b>g00gle</b> or <b>paypa1</b>.</li><li>Extra words: <b>google-login-help.example</b>.</li><li>The real name must come <b>right before</b> the ending (.com, .org, .gov).</li><li>The padlock only means the line is private. A scam site can have one too.</li></ul>`,
+  PH.win('www.myschool-portal.example', `<b>✅ Real:</b> the name of the real site ends right before <b>.example</b>`, {url:'good'}) + '<div style="height:14px"></div>' + PH.win('www.myschool-portal.login-check.example', `<b>🚩 Fake:</b> the real name is hiding at the front. The site actually ends in <b>login-check.example</b>`, {url:'bad', lock:false}),
+  `Type the address yourself or use a bookmark you saved.`, '🔖 Use bookmarks', 'Compare the two address bars');
 
 wslide(2, 'Phish or real?', `Phishing messages try to trick you into giving a password, a code or money. Read each one and decide.`,
   W.sorter('Phish or real?', [{n:'🎣 Phish',c:'#e0344f'},{n:'✅ Looks real',c:'#23a455'}], [

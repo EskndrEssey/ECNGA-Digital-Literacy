@@ -68,6 +68,14 @@ wslide(2, 'How to search', `Follow the steps. Tap the button to see each one.`,
   W.steps('🔎 Searching in 4 steps', ['Open the <b>browser</b>.','Click the <b>search box</b>.','Type your question, like <b>how tall is a giraffe</b>.','Press <b>Enter</b> and read the answers.']),
   `If a result says <b>Ad</b>, it is selling something. Pick a result without that word.`, '⚠️ Careful');
 
+vslide(2, 'Parts of a browser window', `Look at the picture. Every browser has the same parts.<ul><li>The <b>address bar</b> at the top shows the name of the website.</li><li>The <b>padlock</b> 🔒 means the connection is private. It does <b>not</b> mean the site is honest.</li><li>The <b>search box</b> is where you type what you want to find.</li><li>The <b>tabs</b> let you keep many pages open.</li></ul>`,
+  PH.win('www.example-school.org', `<div style="font-size:1.4em;font-weight:800;margin-bottom:6px">Example School Library</div><div style="background:#f1f3f8;border-radius:999px;padding:8px 16px;margin:8px 0">🔍 Search for a book…</div><div class="btn">Search</div><div>📚 New books · 🧒 Kids corner · 📅 Events</div>`, {url:'good'}),
+  `Always read the address bar before you type anything private.`, '🔎 Read the address', 'A browser window. This website is made up for teaching.');
+
+vslide(2, 'A pop-up that wants you to click', `Sometimes a big box jumps onto the screen. It says you <b>won</b> something. It is trying to trick you.<ul><li>You did not enter a contest, so you cannot win one.</li><li>Do <b>not</b> click the big button.</li><li>Do <b>not</b> type your name, age or address.</li><li>Close it, or <b>tell a grown-up</b> right away.</li></ul>`,
+  PH.win('www.free-prizes-now.example', `<div style="text-align:center;padding:6px"><div style="font-size:2em">🎉🎁🎉</div><div style="font-size:1.35em;font-weight:900;color:#e0344f">YOU WON A FREE TABLET!</div><div style="margin:6px 0">Click now. Only 2 minutes left!</div><div class="btn" style="background:#e0344f">CLAIM MY PRIZE</div></div>`, {url:'bad', lock:false}),
+  `A good rule: if it is a surprise prize, it is a trick. Stop, close it, tell.`, '🛑 Stop, Close, Tell', 'A tricky pop-up (a teaching example)');
+
 wslide(2, 'Good website or not?', `Some websites are great. Some are tricky. Sort each clue.`,
   W.sorter('What kind of clue is it?', [{n:'✅ Good website',c:'#23a455'},{n:'⚠️ Be careful',c:'#e53965'}], [
     {t:'Run by a museum, school or library', b:0, why:'Real groups are usually trustworthy.'},

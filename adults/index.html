@@ -15,6 +15,7 @@
   <button id="menuBtn" class="tbtn" aria-label="Show all slides">☰ <span>All slides</span></button>
   <div id="chap"></div>
   <div class="tools">
+    <button id="pres" class="tbtn" aria-label="Teacher mode: present on a big screen">🎬 <span>Teacher mode</span></button>
     <button id="say" class="tbtn" aria-label="Read this slide out loud">🔊 <span>Read to me</span></button>
     <button id="smaller" class="tbtn" aria-label="Make words smaller">A−</button>
     <button id="bigger" class="tbtn" aria-label="Make words bigger">A+</button>
