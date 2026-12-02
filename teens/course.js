@@ -63,6 +63,55 @@ wslide(2, 'Footprint check', `Decide for each action: <b>good for your reputatio
     {t:'Setting your account to private and checking who sees posts', b:0, why:'Privacy settings protect you.'},
     {t:'Sharing a photo of your house number or school name', b:1, why:'Backgrounds can reveal where you live.'}]));
 
+slide(2, 'Two kinds of footprint', `Your footprint has two parts. Most people only think about the first.<ul><li><b>Active footprint:</b> things <b>you choose</b> to share. Posts, comments, photos, videos, messages you send, reviews, forms you fill in, accounts you create.</li><li><b>Passive footprint:</b> things collected <b>about you</b> while you use apps and sites. Your location, what you search and watch, how long you look at a video, what you buy, the device you use.</li><li>You control the active part by <b>thinking before you post</b>. You manage the passive part with <b>settings and permissions</b>.</li></ul>`, ['👣','✍️','📍','🔍','🛒','📱'], `Free apps are not really free. Often the payment is information about you.`, '💡 Who pays?');
+
+wslide(2, 'Active or passive?', `Is the footprint made by <b>what you share</b> or by <b>what is collected</b>?`,
+  W.sorter('Active or passive footprint?', [{n:'✍️ Active (I shared it)',c:'#2f80ed'},{n:'📡 Passive (collected)',c:'#7c4dff'}], [
+    {t:'You post a photo from the football game', b:0, why:'You chose to share it.'},
+    {t:'An app records your location every hour in the background', b:1, why:'You did not post it. It was collected.'},
+    {t:'You comment on a friend\'s video', b:0, why:'A comment is something you chose to say.'},
+    {t:'A website remembers which shoes you looked at and shows you ads for them', b:1, why:'Cookies track your clicks without a post.'},
+    {t:'You sign up for a game with your email and birthday', b:0, why:'You filled in the details.'},
+    {t:'A video app notes that you watch cooking videos until the end', b:1, why:'Watch time is collected to guess what you like.'}]),
+  `Both kinds can be seen by companies. Some of the active kind can be seen by anyone.`, '👀 Who sees it?');
+
+vslide(2, 'What a search about you can show', `Anyone can type your name into a search engine: a coach, a college officer, a future boss, or a stranger.<ul><li>Old posts and comments can appear years later.</li><li>Photos where a friend <b>tagged</b> you appear even if you did not post them.</li><li>Sports rosters and school pages show your name and team.</li><li>"People search" sites collect and sell details like your age and town.</li></ul>`,
+  PH.results('Jordan P. Lincoln High', [['Jordan P. | Lincoln High Soccer Roster','www.lincoln-high.example › soccer','#14 Jordan P., sophomore, midfielder. Practice every Tuesday.'],['Jordan P. on social media: "this teacher is the worst lol"','www.social-example.com › posts','Posted 2 years ago · Public · 14 comments'],['Jordan P., age 16: address, phone, relatives','www.people-finder.example','Free results. Updated this week.'],['Photos: Jordan P. tagged at the weekend party','www.social-example.com › photos','Tagged by a friend · Public']]),
+  `This is a made-up example. Try searching your own name once in a while. What do you find?`, '🔎 Search yourself', 'Made-up person and websites');
+
+wslide(2, 'A post that shares too much', `This post looks harmless. It is not. <b>Tap the underlined parts</b> to find four problems.`,
+  W.spot('Find the risks', PH.post('Jordan P.', `${fl(0,'Home alone all weekend')} 😎 parents are in Seattle ${fl(1,'until Sunday night')}. Anyone want to come over? Party at my place!`, `${fl(2,'📍 Maple Street, Lincoln High area')} · ${fl(3,'🌍 Public')}`, {tag:'RISKY EXAMPLE', app:'Social app'}), [
+    ['It says nobody is home.','Strangers can read this. A teen alone is a risk for burglary or worse.'],
+    ['Exact dates.','"Until Sunday night" tells people when it is safe to come.'],
+    ['A location.','A street plus a school shows where you live and where you are.'],
+    ['Public.','Public means anyone, not just friends. Check the audience before you post.']], {cap:'Made-up post for teaching. Tap the underlined parts.'}),
+  `Post after the event, not during. And keep your home address private.`, '⏰ Post later');
+
+wslide(2, 'What could go wrong?', `Match each situation to what can happen next.`,
+  W.match('Situation and result', [['A rude joke posted at 13','It is found when you apply for a team, job or scholarship'],['Your birthday, pet name and school in your bio','Someone guesses your password or answers your security questions'],['A photo of your plane ticket','The barcode shows your name and booking details'],['A screenshot of a private group chat','It is shared with people it was never meant for'],['Accepting a request from a stranger','They see your posts and pretend to be your friend']]),
+  `Deleting a post does not always remove it. Someone may have already saved or screenshotted it.`, '📸 Screenshots last');
+
+vslide(2, 'Your privacy settings', `Settings decide who sees what. Check them on every app you use.<ul><li><b>Account:</b> choose <b>Private</b> so only approved people see your posts.</li><li><b>Tags:</b> choose to <b>review</b> tags before they show on your page.</li><li><b>Location:</b> allow it only <b>while using</b> the app, or never.</li><li><b>Ads:</b> turn off personalised ads to reduce tracking.</li></ul>`,
+  PH.phones(PH.settings('Privacy settings', [['Private account','ON','Only approved followers',' #1fa85a'],['Review tags before they appear','ON','',' #1fa85a'],['Share location','While using','','#e09b00'],['Personalised ads','OFF','','#777'],['Show activity status','OFF','','#777']], {tag:'GOOD EXAMPLE', ok:1})),
+  `Names and menus differ in each app. Look for Privacy, Settings, or Security.`, '⚙️ Look for Settings', 'Example settings screen');
+
+wslide(2, 'Clean up your footprint', `You cannot erase everything, but you can make it smaller and safer. Reveal each step.`,
+  W.steps('🧹 Footprint clean-up', ['<b>Search your name</b> and your usernames. Write down what you find.','<b>Delete or hide</b> old posts that you would not want a future boss to read.','<b>Remove tags</b> from photos you dislike. Ask friends to take posts down.','<b>Check privacy settings</b> in every app. Set accounts to private.','<b>Delete accounts</b> you no longer use. Old accounts are easy to hack.','<b>Use a separate email</b> for games and sign-ups, not your main one.']),
+  `Do this once every few months. It takes 15 minutes.`, '📅 Make it a habit');
+
+wslide(2, 'Before you post: four questions', `Tap each question as you think it through. If any answer is "no", wait.`,
+  W.check('Pause before you post', ['<b>Is it kind?</b> Would the person feel hurt if they saw it?','<b>Is it private?</b> Does it show my address, school, plans or someone else\'s secrets?','<b>Could it hurt me later?</b> Would a coach, college or boss be fine with it in five years?','<b>Would I say it face to face?</b> If not, do not post it.']),
+  `Posts are like permanent marker. You can wipe the surface, but a mark often stays.`, '🖊️ Permanent marker');
+
+slide(2, 'Talk about it', `Discuss in pairs, then share with the class.<ul><li>What is one thing about you that a stranger could learn online in two minutes?</li><li>Has a friend ever posted a photo of you that you did not like? What did you do?</li><li>What is the difference between <b>private</b> and <b>public</b>? Which do you use?</li><li>If a company collects data about you, what do they get? What do you get?</li></ul>`, ['💬','🧑‍🤝‍🧑','🤔','🔒','🌍','🎤'], `There are no wrong answers. The goal is to notice your own habits.`, '🗣️ Class discussion');
+
+wslide(2, 'Footprint quiz', `Check what you learned about your footprint.`,
+  W.quizset('🧠 Footprint quiz', [
+    {q:'Which is part of your PASSIVE footprint?', o:['An app saving your location','A photo you post','A comment you write'], a:0, why:'Passive means collected without you posting.'},
+    {q:'A friend tags you in a photo. What is the best step?', o:['Review it and ask to remove it if needed','Ignore it','Post more photos'], a:0, why:'Tags add to your footprint even if you did not post.'},
+    {q:'Which post is the riskiest?', o:['"Home alone until Sunday" with a location','A picture of your art project','A thank-you to your coach'], a:0, why:'It tells strangers when and where you are alone.'},
+    {q:'What does deleting a post guarantee?', o:['Nothing. It may already be saved','It is gone forever','Nobody saw it'], a:0, why:'Screenshots and copies can exist.'}]));
+
 wslide(2, 'Strong passwords', `Long beats complicated. A passphrase of <b>four random words</b>, like <code>river-lamp-kite-orange</code>, is strong and easy to remember.<br><br>Use a <b>different password for every account</b>, and a password manager.`,
   W.sorter('Strong or weak?', [{n:'💪 Strong',c:'#23a455'},{n:'🥀 Weak',c:'#e0344f'}], [
     {t:'P@ssw0rd', b:1, why:'A famous pattern with swapped letters is weak.'},

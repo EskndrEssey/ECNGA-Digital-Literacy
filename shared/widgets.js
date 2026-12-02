@@ -288,6 +288,19 @@ const PH = {
   email(from, subj, body, o = {}){ return PH.win(o.addr || 'mail.example.com', `<div class="em"><span>From</span>${from}</div><div class="em"><span>Subject</span><b>${subj}</b></div><div style="padding-top:10px">${body}</div>`, {url: o.url, lock: o.lock}); },
   ai(msgs){ return PH.win('assistant.example.com', msgs.map(m => `<div class="bub ${m.u ? 'u' : 'a'}">${m.t}</div>`).join('')); }
 };
+
+PH.settings = function(title, rows, o = {}){
+  return PH.frame(`<div class="hd">${title}</div><div class="msgs" style="background:#f2f2f7;gap:0;padding:0">${rows.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid #ddd;background:#fff"><span>${r[0]}${r[2] ? `<small style="display:block;color:#777">${r[2]}</small>` : ''}</span><b style="color:${r[3] || '#1b8cf5'};white-space:nowrap">${r[1]}</b></div>`).join('')}</div>`, o);
+};
+PH.post = function(name, text, meta, o = {}){
+  return PH.frame(`<div class="hd">${o.app || 'Social app'}</div><div class="msgs" style="background:#f2f2f7"><div style="background:#fff;border-radius:12px;padding:10px"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:2.4em;height:2.4em;border-radius:50%;background:#c9d4ff;display:grid;place-items:center">${o.icon || '🙂'}</span><b>${name}</b></div><div style="line-height:1.4">${text}</div><div style="margin-top:8px;color:#666;font-size:.9em">${meta}</div></div></div>`, o);
+};
+PH.results = function(query, items){
+  return PH.win('www.search-example.com', `<div style="background:#f1f3f8;border-radius:999px;padding:7px 14px;margin-bottom:10px">🔍 ${query}</div>${items.map(i => `<div style="margin:9px 0"><div style="color:#1a0dab;font-weight:700">${i[0]}</div><div style="color:#2e7d32;font-size:.85em">${i[1]}</div><div style="color:#444">${i[2]}</div></div>`).join('')}`, {url:'good'});
+};
+PH.strength = function(rows){
+  return PH.win('create-password.example', rows.map(r => `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b style="font-family:monospace">${r[0]}</b><span style="color:${r[2]};font-weight:800">${r[3]}</span></div><div style="height:12px;background:#e6e8ef;border-radius:8px;overflow:hidden;margin-top:4px"><div style="width:${r[1]}%;height:100%;background:${r[2]}"></div></div></div>`).join(''), {url:'good'});
+};
 const fl = (i, t) => `<mark class="fl" data-i="${i}">${t}</mark>`;
 
 /* tap the highlighted parts of a mock scam message to find the red flags */

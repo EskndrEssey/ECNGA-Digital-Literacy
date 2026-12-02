@@ -7,7 +7,7 @@ courses = {
  'teens': dict(name='Digital Skills for Teens', key='ecnga-teens-v1', fs=1,
    ch=[('Welcome','#3f51b5','👋'),('Search, sources and files','#00a3a3','🔎'),('Footprint, security and scams','#e53965','🔐'),('Productivity and your future','#7c4dff','🚀'),('You did it!','#e09b00','🏆')]),
  'adults': dict(name='Digital Foundations and AI for Adults', key='ecnga-adults-v1', fs=1.15,
-   ch=[('Welcome','#2f80ed','👋'),('Computer and internet basics','#00a3a3','🖥️'),('Understanding AI','#7c4dff','🤖'),('Using AI in daily life','#e53965','✨'),('You did it!','#e09b00','🏆')]),
+   ch=[('Welcome','#2f80ed','👋'),('Basics, footprint, scams and security','#00a3a3','🖥️'),('Understanding AI','#7c4dff','🤖'),('Using AI in daily life','#e53965','✨'),('You did it!','#e09b00','🏆')]),
  'seniors': dict(name='Smartphone Skills for Seniors', key='ecnga-seniors-v1', fs=1.25,
    ch=[('Welcome','#23a455','👋'),('Phone basics','#2f80ed','📱'),('Messages, photos and apps','#ff8a00','💬'),('Staying safe and independent','#e53965','🛡️'),('You did it!','#e09b00','🏆')]),
 }
