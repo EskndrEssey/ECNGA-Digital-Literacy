@@ -1,5 +1,28 @@
 /* ECNGA Digital Literacy - presentation engine (config-driven; each course defines COURSE and slides) */
 const CH = COURSE.chapters;
+/* UI text. English by default; a course can override any of it with COURSE.ui (for example Tigrinya). */
+const UI = Object.assign({
+  session: n => `Session ${n}`, sessionStart: 'Session start', next: 'Next ▶', again: 'Start again ↺', back: '◀ Back',
+  count: (a, b) => `Slide ${a} of ${b}`, allSlides: 'All slides', close: '✕ Close', readToMe: 'Read to me',
+  yes: '🎉 Yes! ', notQuiteTry: 'Not quite. Try another one.', notQuite: 'Not quite. ',
+  qOf: (a, b) => `Question ${a} of ${b}`, nextQ: 'Next question ▶', seeScore: 'See my score ▶', tryAgain: '↺ Try again',
+  score: (a, b) => `🏆 You got <b>${a} out of ${b}</b>!`, perfect: 'Perfect score. Well done!', goodWork: 'Good work. Try the ones you missed again.',
+  itemOf: (a, b) => `Item ${a} of ${b}`, sorted: (a, b) => `🏆 All sorted!<br><span>${a} right the first time out of ${b}.</span>`, right: 'Right!', thinkAgain: 'Not quite. Think again and try another box.',
+  tTrue: '✔ True', tFalse: '✘ False', scoreShort: (a, b) => `🏆 You got <b>${a} of ${b}</b>!`, stOf: (a, b) => `Statement ${a} of ${b}`, next2: 'Next ▶',
+  matchOk: '✅ A match!', allMatched: '🏆 All matched. Great job!', noMatch: 'Not a match. Try again.',
+  allDone: '🏆 All done. Well done!', nOf: (a, b) => `${a} of ${b} done`, showStep: n => `Show step ${n} ▶`, allSteps: '✅ That is all the steps!',
+  mouseMaster: '🏆 You did it! Mouse master!',
+  orgName: 'Eritrean Community New Generation Association (ECNGA)', program: 'Digital Literacy Program', handoutOf: n => `Handout ${n} of 3`,
+  hName: 'Name', hDate: 'Date', hWords: '🔑 Key words', hRemember: '✅ Remember', hQuestions: '✏️ Questions', hQuiz: '🧠 Quick quiz', hHome: '🏠 Take-home practice',
+  hCheck: '✔ Check my quiz answers', hPrint: '🖨️ Print this handout', hHint: 'Fill it in on the screen, or print it and write by hand. It prints on 2 pages or less.',
+  hScore: (a, b) => `Quiz score: <b>${a} of ${b}</b>`, hPerfect: '🏆 Perfect!', hRetry: 'Look at the red ones and try again.',
+  hFoot: 'Presented by the Eritrean Community New Generation Association (ECNGA). Thank you for learning with us.',
+  cert: 'Certificate', certOf: 'of Completion', certTo: 'This certificate is proudly presented to', yourName: 'Your Name',
+  certFor: n => `for successfully completing the <b>${n}</b> course,`, certBy: 'Presented by the <b>Eritrean Community New Generation Association (ECNGA)</b>',
+  certDate: 'Date', certSig: 'ECNGA', certWell: 'Well done!', typeName: 'Type your name here', print: '🖨️ Print', congrats: 'Congratulations!',
+  congratsText: n => `You finished the <b>${n}</b> course. Type your name on the certificate, then print it if you like.<br><br><b>Well done!</b> 🎉`
+}, COURSE.ui || {});
+
 const S = [];
 function add(o){ S.push(o); }
 function chap(ch, text, items){ S.push({ch, lay:'chap', title:CH[ch].n, text, items}); }
@@ -63,10 +86,10 @@ function render(n, dir = 1){
   cur = Math.max(0, Math.min(S.length - 1, n));
   const s = S[cur], c = CH[s.ch];
   document.documentElement.style.setProperty('--c', c.c);
-  $('#chap').innerHTML = `${c.icon} ${s.ch >= 1 && s.ch <= 3 ? 'Session ' + s.ch + ': ' : ''}${c.n}`;
+  $('#chap').innerHTML = `${c.icon} ${s.ch >= 1 && s.ch <= 3 ? UI.session(s.ch) + ': ' : ''}${c.n}`;
   let h;
   if (s.lay === 'chap'){
-    h = `<section class="slide chap ${dir < 0 ? 'back' : ''}">${bubbles()}<div class="bigicon">${c.icon}</div><div class="cnum">${s.ch >= 1 && s.ch <= 3 ? 'Session ' + s.ch : ''}</div><h1>${s.title}</h1><p>${s.text}</p>${s.items ? `<ul class="clist">${s.items.map((x,i)=>`<li style="animation-delay:${0.5 + i*0.15}s">${x}</li>`).join('')}</ul>` : ''}</section>`;
+    h = `<section class="slide chap ${dir < 0 ? 'back' : ''}">${bubbles()}<div class="bigicon">${c.icon}</div><div class="cnum">${s.ch >= 1 && s.ch <= 3 ? UI.session(s.ch) : ''}</div><h1>${s.title}</h1><p>${s.text}</p>${s.items ? `<ul class="clist">${s.items.map((x,i)=>`<li style="animation-delay:${0.5 + i*0.15}s">${x}</li>`).join('')}</ul>` : ''}</section>`;
   } else if (s.lay === 'sheet'){
     h = `<section class="slide sheet ${dir < 0 ? 'back' : ''}">${s.html()}</section>`;
   } else {
@@ -76,9 +99,9 @@ function render(n, dir = 1){
   $('#stage').innerHTML = h;
   if (s.init){ try { s.init($('#stage .art') || $('#stage'), ctx); } catch (e){ console.error(e); } }
   $('#prev').disabled = cur === 0;
-  $('#next').textContent = cur === S.length - 1 ? 'Start again ↺' : 'Next ▶';
+  $('#next').textContent = cur === S.length - 1 ? UI.again : UI.next;
   $('#bar').style.width = ((cur + 1) / S.length * 100) + '%';
-  $('#count').textContent = `Slide ${cur + 1} of ${S.length}`;
+  $('#count').textContent = UI.count(cur + 1, S.length);
   try { localStorage.setItem(KEY, cur); } catch (e){}
   try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e){}
   window.scrollTo(0, 0);
@@ -106,11 +129,11 @@ function speak(){
 
 /* menu */
 function buildMenu(){
-  let h = `<button class="bigbtn alt" id="mclose" style="float:right;margin:0">✕ Close</button><h2>All slides</h2>`;
+  let h = `<button class="bigbtn alt" id="mclose" style="float:right;margin:0">${UI.close}</button><h2>${UI.allSlides}</h2>`;
   let last = -1;
   S.forEach((s, i) => {
     if (s.ch !== last){ last = s.ch; h += `<div class="mch" style="background:${CH[s.ch].c}">${CH[s.ch].icon} ${CH[s.ch].n}</div>`; }
-    h += `<button class="mi ${i === cur ? 'cur' : ''}" data-i="${i}">${i + 1}. ${s.lay === 'chap' ? 'Session start' : s.title}</button>`;
+    h += `<button class="mi ${i === cur ? 'cur' : ''}" data-i="${i}">${i + 1}. ${s.lay === 'chap' ? UI.sessionStart : s.title}</button>`;
   });
   $('#mpanel').innerHTML = h;
   $('#mclose').onclick = closeMenu;
@@ -126,11 +149,13 @@ function setFs(v){
 }
 
 function start(){
+  document.documentElement.lang = COURSE.lang || 'en';
+  $('#menuBtn').innerHTML = '☰ <span>' + UI.allSlides + '</span>'; $('#say').innerHTML = '🔊 <span>' + UI.readToMe + '</span>'; $('#prev').textContent = UI.back;
   $('#next').onclick = next;
   $('#prev').onclick = prev;
   $('#menuBtn').onclick = openMenu;
   $('#menu').onclick = e => { if (e.target.id === 'menu') closeMenu(); };
-  if (!('speechSynthesis' in window)) $('#say').style.display = 'none';
+  if (!('speechSynthesis' in window) || COURSE.noSpeak) $('#say').style.display = 'none';
   $('#say').onclick = speak;
   let fs = COURSE.fs || 1;
   try { fs = parseFloat(localStorage.getItem(KEY + '-fs')) || COURSE.fs || 1; } catch (e){}

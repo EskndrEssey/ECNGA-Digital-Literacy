@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,7 +27,8 @@
   <button id="next" class="nav go">Next ▶</button>
 </footer>
 <div id="menu" hidden><div class="panel" id="mpanel"></div></div>
-<script>const COURSE = {{CONFIG}};</script>
+{{PRESCRIPT}}
+<script>const COURSE = {{CONFIG}}; if (typeof UI_OVERRIDE !== 'undefined') COURSE.ui = UI_OVERRIDE;</script>
 <script src="../shared/engine.js"></script>
 <script src="../shared/draw.js"></script>
 <script src="../shared/widgets.js"></script>

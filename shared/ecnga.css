@@ -113,3 +113,18 @@ header{gap:12px}
 
 /* keep the certificate and its buttons on one screen */
 @media screen{.cert{max-width:calc(58vh * 1.414);margin:0 auto}.certctl{margin-top:8px}}
+
+/* Tigrinya / Ge'ez script (fonts are bundled, so no internet is needed) */
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:400;src:url(fonts/noto-sans-ethiopic-400.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:700;src:url(fonts/noto-sans-ethiopic-700.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:800;src:url(fonts/noto-sans-ethiopic-800.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:900;src:url(fonts/noto-sans-ethiopic-900.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Ethiopic';font-weight:400;src:url(fonts/noto-serif-ethiopic-400.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Ethiopic';font-weight:700;src:url(fonts/noto-serif-ethiopic-700.woff2) format('woff2')}
+html[lang=ti] body,html[lang=ti] button,html[lang=ti] input,html[lang=ti] textarea{font-family:Nunito,'Noto Sans Ethiopic','Nyala','Kefa',system-ui,sans-serif}
+html[lang=ti] .cpaper,html[lang=ti] .cert h2,html[lang=ti] .csub,html[lang=ti] .sig span{font-family:Georgia,'Noto Serif Ethiopic','Nyala','Times New Roman',serif}
+html[lang=ti] .cert .nm,html[lang=ti] .sig .line.script{font-family:Georgia,'Noto Serif Ethiopic','Nyala',serif;font-style:normal;font-weight:700}
+html[lang=ti] .txt h1{line-height:1.25}
+html[lang=ti] .body,html[lang=ti] .st,html[lang=ti] .tip{line-height:1.6}
+html[lang=ti] .slide.hero .txt h1{font-size:2.1em;line-height:1.25}
+html[lang=ti] .slide.hero .txt p,html[lang=ti] .slide.hero .txt .body{line-height:1.5}
