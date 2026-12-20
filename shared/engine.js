@@ -86,10 +86,10 @@ function render(n, dir = 1){
   cur = Math.max(0, Math.min(S.length - 1, n));
   const s = S[cur], c = CH[s.ch];
   document.documentElement.style.setProperty('--c', c.c);
-  $('#chap').innerHTML = `${c.icon} ${s.ch >= 1 && s.ch <= 3 ? UI.session(s.ch) + ': ' : ''}${c.n}`;
+  $('#chap').innerHTML = `${c.icon} ${s.ch >= 1 && s.ch < CH.length - 1 ? UI.session(s.ch) + ': ' : ''}${c.n}`;
   let h;
   if (s.lay === 'chap'){
-    h = `<section class="slide chap ${dir < 0 ? 'back' : ''}">${bubbles()}<div class="bigicon">${c.icon}</div><div class="cnum">${s.ch >= 1 && s.ch <= 3 ? UI.session(s.ch) : ''}</div><h1>${s.title}</h1><p>${s.text}</p>${s.items ? `<ul class="clist">${s.items.map((x,i)=>`<li style="animation-delay:${0.5 + i*0.15}s">${x}</li>`).join('')}</ul>` : ''}</section>`;
+    h = `<section class="slide chap ${dir < 0 ? 'back' : ''}">${bubbles()}<div class="bigicon">${c.icon}</div><div class="cnum">${s.ch >= 1 && s.ch < CH.length - 1 ? UI.session(s.ch) : ''}</div><h1>${s.title}</h1><p>${s.text}</p>${s.items ? `<ul class="clist">${s.items.map((x,i)=>`<li style="animation-delay:${0.5 + i*0.15}s">${x}</li>`).join('')}</ul>` : ''}</section>`;
   } else if (s.lay === 'sheet'){
     h = `<section class="slide sheet ${dir < 0 ? 'back' : ''}">${s.html()}</section>`;
   } else {

@@ -188,6 +188,68 @@ W.target = function(title, n, dbl){
   };
 };
 
+
+
+/* ---------- binary lamps: tap the bits, see the number ---------- */
+W.bits = function(title, goals){
+  return {
+    art: wrap(`<div class="wgt">${title}</div><div class="bgoal"></div><div class="bits">${[8,4,2,1].map(v => `<button class="bit" data-v="${v}" aria-label="bit worth ${v}"><span class="bl">0</span><span class="bv">${v}</span></button>`).join('')}</div><div class="bsum">0</div><button class="bigbtn alt bnext">Next challenge ▶</button><div class="fb bfb"></div>`),
+    init(el){
+      const bs = el.querySelectorAll('.bit'), sum = el.querySelector('.bsum'), g = el.querySelector('.bgoal'), fb = el.querySelector('.bfb'), nx = el.querySelector('.bnext');
+      let gi = 0;
+      const val = () => [...bs].reduce((a, b) => a + (b.classList.contains('on') ? +b.dataset.v : 0), 0);
+      const show = () => { g.innerHTML = gi < goals.length ? `🎯 Challenge ${gi + 1} of ${goals.length}: make the number <b>${goals[gi]}</b>` : '🏆 You can write numbers like a computer!'; };
+      bs.forEach(b => b.onclick = () => {
+        b.classList.toggle('on'); b.querySelector('.bl').textContent = b.classList.contains('on') ? '1' : '0';
+        const v = val(); sum.textContent = v;
+        if (gi < goals.length && v === goals[gi]){ fb.className = 'fb good bfb'; fb.textContent = `Yes! ${[...bs].map(x => x.classList.contains('on') ? 1 : 0).join('')} is ${v} in binary.`; confetti(el); }
+        else fb.textContent = '';
+      });
+      nx.onclick = () => { if (gi < goals.length){ gi++; bs.forEach(b => { b.classList.remove('on'); b.querySelector('.bl').textContent = '0'; }); sum.textContent = 0; fb.textContent = ''; show(); } };
+      show();
+    }
+  };
+};
+
+/* ---------- robot game: build a program of arrows to reach the star ---------- */
+W.robot = function(title, lv){
+  const N = lv.size || 5, walls = (lv.walls || []).map(p => p.join(','));
+  const cells = () => { let h = ''; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+    const k = x + ',' + y; h += `<div class="rc${walls.includes(k) ? ' wall' : ''}" data-k="${k}">${walls.includes(k) ? '🧱' : (x === lv.goal[0] && y === lv.goal[1] ? '⭐' : '')}</div>`; } return h; };
+  const pal = ['up','down','left','right'].map(d => `<button class="bigbtn rb" data-t="${d}" aria-label="${d}">${{up:'⬆️',down:'⬇️',left:'⬅️',right:'➡️'}[d]}</button>`).join('')
+    + (lv.loops ? [2, 3, 4].map(n => `<button class="bigbtn rb alt" data-t="x${n}" aria-label="repeat ${n} times">🔁 ×${n}</button>`).join('') : '');
+  return {
+    art: wrap(`<div class="wgt">${title}</div><div class="rgoal">${lv.goalText}</div><div class="rgrid" style="--n:${N}">${cells()}<div class="robo">🤖</div></div>
+      <div class="rpal">${pal}</div><div class="rprog" aria-live="polite"></div><div class="rctl"><button class="bigbtn rrun">▶ Run</button><button class="bigbtn alt rundo">↩ Undo</button><button class="bigbtn alt rclr">🗑 Clear</button></div><div class="fb rfb"></div>`),
+    init(el){
+      const grid = el.querySelector('.rgrid'), robo = el.querySelector('.robo'), prog = el.querySelector('.rprog'), fb = el.querySelector('.rfb');
+      let toks = [], pos = lv.start.slice(), busy = false;
+      const place = () => { robo.style.left = `calc(${pos[0]} * 100% / ${N})`; robo.style.top = `calc(${pos[1]} * 100% / ${N})`; };
+      const draw = () => { prog.innerHTML = toks.length ? toks.map(t => `<span class="rchip">${{up:'⬆️',down:'⬇️',left:'⬅️',right:'➡️'}[t] || '🔁 ×' + t[1]}</span>`).join('') : '<span class="rhint">Tap the arrows to build your program.</span>';
+        if (lv.limit) prog.innerHTML += `<span class="rlim">${toks.length} of ${lv.limit} blocks</span>`; };
+      const add = t => { if (busy) return; if (lv.limit && toks.length >= lv.limit){ fb.className = 'fb bad rfb'; fb.textContent = `You can only use ${lv.limit} blocks. Try the 🔁 repeat blocks!`; return; } fb.textContent = ''; toks.push(t); draw(); };
+      el.querySelectorAll('.rb').forEach(b => b.onclick = () => add(b.dataset.t));
+      el.querySelector('.rundo').onclick = () => { if (!busy){ toks.pop(); draw(); } };
+      el.querySelector('.rclr').onclick = () => { if (!busy){ toks = []; draw(); fb.textContent = ''; } };
+      const exp = () => { const out = []; toks.forEach(t => { if (t[0] === 'x'){ const last = out[out.length - 1]; if (last) for (let i = 1; i < +t[1]; i++) out.push(last); } else out.push(t); }); return out; };
+      const D = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+      el.querySelector('.rrun').onclick = async () => {
+        if (busy || !toks.length) return; busy = true; pos = lv.start.slice(); place(); fb.className = 'fb rfb'; fb.textContent = '';
+        await new Promise(r => setTimeout(r, 350));
+        for (const m of exp()){
+          const nx = pos[0] + D[m][0], ny = pos[1] + D[m][1];
+          if (nx < 0 || ny < 0 || nx >= N || ny >= N || walls.includes(nx + ',' + ny)){ robo.classList.add('bump'); await new Promise(r => setTimeout(r, 300)); robo.classList.remove('bump'); continue; }
+          pos = [nx, ny]; place(); await new Promise(r => setTimeout(r, 380));
+        }
+        if (pos[0] === lv.goal[0] && pos[1] === lv.goal[1]){ fb.className = 'fb good rfb'; fb.textContent = '⭐ You did it! Your program works.'; confetti(el); }
+        else { fb.className = 'fb bad rfb'; fb.textContent = 'Not there yet. That is okay! Find the mistake (the bug), fix it and run again.'; }
+        busy = false;
+      };
+      place(); draw();
+    }
+  };
+};
+
 /* ---------- big word-art for hero slides ---------- */
 W.hero = (center, around) => ({art: () => scene(center, around, 130)});
 

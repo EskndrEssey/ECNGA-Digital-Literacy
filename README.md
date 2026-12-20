@@ -9,7 +9,7 @@ Interactive online courses from the **Eritrean Community New Generation Associat
 | Adults | `adults/index.html` | Adults with little or no experience; includes understanding and using AI |
 | Seniors | `seniors/index.html` | Smartphone users; separate iPhone and Android steps |
 
-Each course has 3 sessions, practice activities and quizzes, 3 printable handouts (one per session, each fits on a single printed page), and a certificate at the end presented by ECNGA.
+Each course has 3 sessions (the kids course has 4, adding how computers work, binary, the history of the internet and coding), practice activities and quizzes, 3 printable handouts (one per session, each fits on a single printed page), and a certificate at the end presented by ECNGA.
 
 Start page: `index.html`.
 

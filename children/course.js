@@ -2,13 +2,13 @@
 
 /* ===== WELCOME ===== */
 add({ch:0, lay:'hero', title:'Computer Basics for Kids',
-  text:`A fun course for ages 7 to 11, from the <b>Eritrean Community New Generation Association (ECNGA)</b>.<br><br>You will learn what a computer is, how to use one, and how to stay <b>safe and kind online</b>.`,
+  text:`A fun course for ages 7 to 11, from the <b>Eritrean Community New Generation Association (ECNGA)</b>.<br><br>You will learn what a computer is, how it works, how to use one, how to <b>code</b>, and how to stay <b>safe and kind online</b>.`,
   tipT:'😊 No experience needed', tip:`Go at your own pace. You cannot break anything here. Every button in this course is safe to press.`,
   art:() => scene('🖥️', ['⌨️','🖱️','🌍','🛡️','⭐','😀'], 130)});
 
 slide(0, 'How to use this course', `Press the big green <b>Next</b> button to go forward, and <b>Back</b> to go back.<br><br>Press <b>🔊 Read to me</b> to hear a slide out loud. Press <b>A+</b> for bigger words.`, ['👆','◀','▶','🔊','🔠'], `The arrow keys <b>◀ ▶</b> on the keyboard move between slides too.`, '⌨️ Keyboard shortcut');
 
-slide(0, 'Your 3 sessions', `<b>Session 1:</b> Meet the computer.<br><b>Session 2:</b> The internet and finding answers.<br><b>Session 3:</b> Staying safe and kind online.<br><br>At the end you get a <b>certificate</b> with your name on it!`, ['🏆','1️⃣','2️⃣','3️⃣','📜','🎉'], `Each session ends with a <b>handout</b> you can fill in and print.`, '📄 Handouts');
+slide(0, 'Your 4 sessions', `<b>Session 1:</b> Meet the computer.<br><b>Session 2:</b> The internet and finding answers.<br><b>Session 3:</b> Staying safe and kind online.<br><b>Session 4:</b> How computers think, and coding.<br><br>At the end you get a <b>certificate</b> with your name on it!`, ['🏆','1️⃣','2️⃣','3️⃣','4️⃣','📜'], `Each session ends with a <b>handout</b> you can fill in and print.`, '📄 Handouts');
 
 /* ===== SESSION 1 ===== */
 chap(1, `What is a computer? What are its parts? Let us learn to click, type and open things.`, ['Technology','Devices','The parts','Mouse','Typing','Apps and websites']);
@@ -156,6 +156,114 @@ add(Object.assign({ch:3}, handout(3, {ch:3, title:'Staying Safe and Kind Online'
   quiz:[{q:'Is your address green, yellow or red?',o:['Green','Yellow','Red'],a:2},{q:'What do you do if someone is unkind online?',o:['Reply the same way','Stop, Close, Tell','Ignore and keep playing'],a:1},{q:'A strong password is…',o:['Your name','Long and silly','1234'],a:1}],
   hw:['Make a Family Safety Rules poster with a grown-up.','Hang it near the family computer.','Teach one safety rule to someone at home.']})));
 
+/* ===== SESSION 4: HOW COMPUTERS THINK, AND CODING ===== */
+chap(4, `How does a computer really work? How did the internet begin? What is coding? Let us find out, and write our first programs.`, ['How it works','Binary','Internet history','What is coding','Robot game','Bugs','Computers help']);
+
+slide(4, 'How a computer works', `A computer is a very fast helper that <b>follows instructions</b>.<br>It has four jobs:<br><b>1. Input:</b> it takes in what you type, click or say.<br><b>2. Process:</b> its brain, the CPU, thinks about it.<br><b>3. Output:</b> it shows the answer on the screen or speaker.<br><b>4. Store:</b> it saves your work to use later.`, ['🖥️','⌨️','🧠','🔊','💾','📥'], `A computer cannot think by itself. It only does what people told it to do.`, '🧠 Big idea');
+
+wslide(4, 'Follow a key press', `What happens when you press the letter <b>A</b>? Tap to see each step.`,
+  W.steps('🔑 A letter takes a trip', ['You press the <b>A</b> key. That is <b>input</b>.','The keyboard sends a tiny signal to the computer.','The <b>CPU</b> (the brain) works out which letter it was. That is <b>processing</b>.','The monitor shows <b>A</b> on the screen. That is <b>output</b>.','Save it, and the computer <b>stores</b> your work.']),
+  `All of this happens in a tiny fraction of a second.`, '⚡ Super fast');
+
+wslide(4, 'Input, process, output or store?', `Sort each one into the right job.`,
+  W.sorter('Which job is it?', [{n:'📥 Input',c:'#2f80ed'},{n:'🧠 Process',c:'#7c4dff'},{n:'📤 Output',c:'#ff8a00'},{n:'💾 Store',c:'#23a455'}], [
+    {t:'Typing on the keyboard', b:0, why:'You send something in.'},
+    {t:'The CPU working out an answer', b:1, why:'Thinking is processing.'},
+    {t:'A picture showing on the monitor', b:2, why:'The computer shows you something.'},
+    {t:'Saving a drawing on the hard drive', b:3, why:'Saving keeps it for later.'},
+    {t:'Clicking the mouse', b:0, why:'A click is input.'},
+    {t:'Music from the speakers', b:2, why:'Sound is output.'}]),
+  `Phones and tablets do the same four jobs.`, '📱 Same idea');
+
+slide(4, 'Computers only know 0 and 1', `Inside, a computer is made of tiny switches. A switch is either <b>on</b> or <b>off</b>.<br><b>On</b> is written as <b>1</b>. <b>Off</b> is written as <b>0</b>.<br>This way of counting with only 0 and 1 is called <b>binary</b>.<br>Every picture, song and game is made of 0s and 1s!`, ['💡','1️⃣','0️⃣','🎵','🖼️','🎮'], `Binary means "two". There are only two numbers to use.`, '💡 Light switch idea');
+
+slide(4, 'How binary counting works', `We use <b>lamps</b>. Each lamp has a value: <b>8, 4, 2, 1</b>.<br>Lamp on = 1. Lamp off = 0.<br>Add up the lamps that are on.<br>Example: lamps <b>4</b> and <b>1</b> on = 4 + 1 = <b>5</b>. In binary that is <b>0101</b>.`, ['8️⃣','4️⃣','2️⃣','1️⃣','➕','🔢'], `The numbers double each time: 1, 2, 4, 8, and so on.`, '✖️ Doubling');
+
+wslide(4, 'Be a computer: binary lamps', `Tap the lamps to turn them on. Make each number in the challenge.`,
+  W.bits('💡 Make the number', [3, 5, 9, 12, 15]),
+  `Try making your age! The biggest number you can make with 4 lamps is 15.`, '🎯 Try this', 'spotl');
+
+wslide(4, 'Binary quiz', `Show what you know about 0 and 1.`,
+  W.quizset('🔢 Binary quiz', [
+    {q:'What two digits does a computer use?', o:['0 and 1','1 and 2','5 and 10'], a:0, why:'Binary uses only 0 and 1.'},
+    {q:'What does 1 mean?', o:['Off','On','Broken'], a:1, why:'1 is on, 0 is off.'},
+    {q:'Lamps 2 and 1 are on. What number is that?', o:['2','3','4'], a:1, why:'2 + 1 = 3.'},
+    {q:'Which lamps make 6?', o:['4 and 2','8 and 1','2 and 1'], a:0, why:'4 + 2 = 6.'}]));
+
+slide(4, 'Internet and web: what is the difference?', `The <b>internet</b> is the huge network of computers all joined together. Think of it as the <b>roads</b>.<br>The <b>World Wide Web</b> is the websites you visit. Think of it as the <b>places</b> on those roads.<br>Email and video calls also travel on the internet.`, ['🛣️','🌍','🏠','✉️','📞','💻'], `You can use the internet without the web, for example when you send an email.`, '🗺️ Roads and places');
+
+wslide(4, 'The story of the internet', `Tap to see how the internet grew, one step at a time.`,
+  W.steps('🕰️ A short history', ['<b>1960s:</b> Scientists in the USA joined a few big computers together so they could share information. This network was called <b>ARPANET</b>.','<b>1969:</b> The first message was sent from one computer to another. It was meant to say "LOGIN", but the first two letters, <b>LO</b>, got through before the computer stopped.','<b>1971:</b> The first email was sent, and the <b>@</b> sign was chosen for addresses.','<b>1983:</b> Networks agreed on shared rules to talk to each other. This is when the <b>internet</b> as we know it began.','<b>1989 to 1991:</b> Tim Berners-Lee invented the <b>World Wide Web</b>. The first website went online in 1991.','<b>Today:</b> Billions of people use the internet on computers, tablets and phones.']),
+  `Before the internet, people looked things up in books and sent letters by post.`, '📚 Long ago', 'spotl');
+
+wslide(4, 'Internet history: true or false?', `What do you remember?`,
+  W.tf('True or false?', [
+    {t:'The internet was invented by one child in a school.', a:false, why:'Many scientists built it over many years.'},
+    {t:'The first email used the @ sign.', a:true, why:'Yes, from 1971.'},
+    {t:'The web is the same thing as the internet.', a:false, why:'The web runs on the internet, like places on roads.'},
+    {t:'Tim Berners-Lee invented the World Wide Web.', a:true, why:'He did, in about 1989.'},
+    {t:'The internet only started a few years ago.', a:false, why:'It has been growing for more than 50 years.'}]));
+
+slide(4, 'What is coding?', `<b>Coding</b> means writing <b>instructions</b> for a computer.<br>A list of instructions is called a <b>program</b>. The people who write them are <b>programmers</b>.<br>Computers cannot guess. They do <b>exactly</b> what the instructions say, in order.<br>So we must make our instructions clear and in the right order.`, ['💻','📝','🤖','➡️','🧩','✅'], `A recipe is like a program. Follow the steps in order and you get a cake.`, '🍰 Like a recipe');
+
+wslide(4, 'Put the instructions in order', `Computers follow steps in order. Which step comes first?`,
+  W.quizset('🍞 Make toast', [
+    {q:'Which step comes FIRST to make toast?', o:['Spread the butter','Put bread in the toaster','Eat the toast'], a:1, why:'You need bread in the toaster first.'},
+    {q:'Which step comes LAST?', o:['Eat the toast','Push the lever down','Take out the bread'], a:0, why:'You eat it at the end!'},
+    {q:'What happens if the steps are in the wrong order?', o:['Nothing, it still works','The job goes wrong','The toaster gets happy'], a:1, why:'Order matters. A computer does the steps exactly in order.'}]),
+  `This is why coders must be careful and patient.`, '🧘 Be patient');
+
+wslide(4, 'Robot game 1: reach the star', `Build a program with the arrow buttons. Tap <b>Run</b> to see the robot follow your instructions. Help the robot reach the star.`,
+  W.robot('🤖 Robot game 1', {goalText:'Goal: move the robot to the ⭐', start:[0,2], goal:[4,2]}), `A program is just a list of steps. The robot does them one by one.`, '🤖 Your first program');
+
+wslide(4, 'Robot game 2: turn the corner', `This time the star is in a different place. Plan before you press Run.`,
+  W.robot('🤖 Robot game 2', {goalText:'Goal: reach the ⭐ in the bottom right', start:[0,0], goal:[3,3]}), `Count the squares first. Then add one arrow for each square.`, '🔢 Count first');
+
+wslide(4, 'Robot game 3: walls', `Walls 🧱 block the robot. Find a path around them.`,
+  W.robot('🤖 Robot game 3', {goalText:'Goal: reach the ⭐ without hitting walls', start:[0,4], goal:[4,0], walls:[[1,3],[1,4],[3,0],[3,1]]}), `If the robot bumps a wall it stays still. Look for a way around.`, '🧱 Plan a path');
+
+slide(4, 'Loops: repeat instead of writing again', `Writing the same step again and again is slow. A <b>loop</b> repeats a step for you.<br>Instead of ➡️ ➡️ ➡️ ➡️ we can write ➡️ and then <b>🔁 ×4</b>.<br>Coders use loops to save time, and computers never get bored of repeating!`, ['🔁','➡️','4️⃣','⏱️','🎵','⭐'], `Songs have loops too. The chorus repeats.`, '🎶 Loops in songs');
+
+wslide(4, 'Robot game 4: use a loop', `You only get <b>2 blocks</b>. Use a ➡️ and a 🔁 repeat block.`,
+  W.robot('🤖 Robot game 4', {goalText:'Goal: reach the ⭐ using only 2 blocks', start:[0,2], goal:[4,2], loops:true, limit:2}), `Try ➡️ then 🔁 ×4. The robot moves one step, then repeats that step.`, '🔁 Loop power');
+
+wslide(4, 'Robot game 5: two loops', `Now use <b>4 blocks</b>. Go across and then down.`,
+  W.robot('🤖 Robot game 5', {goalText:'Goal: reach the ⭐ in the bottom right corner with 4 blocks', start:[0,0], goal:[4,4], loops:true, limit:4}), `Great coders think: what will I repeat?`, '🌟 Think like a coder');
+
+slide(4, 'Bugs: when the program goes wrong', `A mistake in a program is called a <b>bug</b>.<br>Finding and fixing a bug is called <b>debugging</b>.<br>Every coder makes bugs, even the best ones. It is a normal part of coding.<br>When something goes wrong: stay calm, look at each step, find the mistake and fix it.`, ['🐛','🔍','🔧','✅','😊','💪'], `The word "bug" got famous in 1947, when a real moth was found stuck inside an early computer.`, '🪲 Fun fact');
+
+wslide(4, 'Find the bug', `Each program has one mistake. Find it.`,
+  W.quizset('🐛 Be a bug hunter', [
+    {q:'Goal: make a sandwich. Steps: 1 Eat. 2 Put cheese on bread. 3 Get bread. Where is the bug?', o:['Step 1 is in the wrong place','Step 2 is fine','There is no bug'], a:0, why:'Eating must come last.'},
+    {q:'The robot must go right 3 times. The program says ➡️ ➡️ ⬅️. What is the bug?', o:['The third arrow goes the wrong way','There are too many arrows','The robot is broken'], a:0, why:'⬅️ takes the robot backward.'},
+    {q:'A coder finds a bug. What should they do?', o:['Give up','Find the mistake and fix it','Hide it'], a:1, why:'Fixing bugs is called debugging.'}]));
+
+slide(4, 'Coding is everywhere', `Code is hidden inside many things around you.<br>Traffic lights, video games, microwaves, school websites, washing machines and phones all run on programs.<br>Someone wrote the instructions that make them work. That someone could be you one day.`, ['🚦','🎮','📱','🌐','🚗','🔧'], `Many jobs use code: games, hospitals, banks, farms, space travel.`, '🚀 Future jobs');
+
+wslide(4, 'Does a program run it?', `Some things need code. Some do not. Sort them.`,
+  W.sorter('Code or no code?', [{n:'💻 Runs on code',c:'#2f80ed'},{n:'🪵 No code',c:'#ff8a00'}], [
+    {t:'A video game', b:0, why:'Games are programs.'},
+    {t:'A wooden spoon', b:1, why:'It has no computer inside.'},
+    {t:'A traffic light that changes by itself', b:0, why:'A small computer follows a program.'},
+    {t:'A paper book', b:1, why:'It does not need a program.'},
+    {t:'A phone app', b:0, why:'Apps are programs.'}]),
+  `Look around. How many things around you run on code?`, '👀 Look around');
+
+slide(4, 'How computers help people', `Computers do jobs that are hard, slow or dangerous for people.<br><b>Health:</b> doctors see inside the body with scans.<br><b>School:</b> we learn and find answers fast.<br><b>Farms:</b> farmers check the weather and crops.<br><b>Families:</b> video calls connect people far away.<br><b>Cities:</b> traffic lights and maps help us travel safely.`, ['🏥','🏫','🌾','📞','🚌','🌍'], `Computers are tools. People decide how to use them well.`, '🤝 People and computers');
+
+wslide(4, 'Match the helper', `Match each place to how computers help there.`,
+  W.match('Computers help here', [['🏥 Hospital','Scans show doctors inside the body'],['🌾 Farm','Weather information helps crops grow'],['📞 Far-away family','Video calls let you see them'],['🚦 City roads','Traffic lights keep cars safe']]),
+  `Ask a grown-up: how does a computer help in your family?`, '🗣️ Ask at home');
+
+wslide(4, 'Session 4 quiz', `Show what you learned about how computers think and code.`,
+  W.quizset('🧠 Coding quiz', [
+    {q:'What are the four jobs of a computer?', o:['Input, process, output, store','Run, jump, swim, hide','Open, close, push, pull'], a:0, why:'Input, process, output and store.'},
+    {q:'What is binary?', o:['Counting with only 0 and 1','A kind of mouse','A web page'], a:0, why:'Binary uses only 0 and 1.'},
+    {q:'What is the World Wide Web?', o:['The websites we visit','The wires under the street','A computer game'], a:0, why:'The web is the places we visit on the internet.'},
+    {q:'What is a program?', o:['A list of instructions for a computer','A TV show','A computer box'], a:0, why:'A program is a list of instructions.'},
+    {q:'What is a bug?', o:['A mistake in a program','A small insect only','A new computer'], a:0, why:'A bug is a mistake. Fixing it is debugging.'},
+    {q:'What does a loop do?', o:['Repeats steps','Stops the computer','Deletes your work'], a:0, why:'A loop repeats steps for you.'}]));
+
 /* ===== FINISH ===== */
-chap(4, `You finished the course! You learned to use a computer, search the internet and stay safe and kind online.`, ['3 sessions','Certificate']);
-add(certSlide(4, {line:'learning to use a computer, the internet and how to <b>stay safe and kind online</b>.', icons:['💡','🖥️','🖱️','🌍','🛡️']}));
+chap(5, `You finished the course! You learned to use a computer, how it works, how the internet began, how to code, and how to stay safe and kind online.`, ['4 sessions','Certificate']);
+add(certSlide(5, {line:'learning how computers work, how to <b>code</b>, and how to stay safe and kind online.', icons:['💡','🖥️','🤖','🌍','🛡️']}));

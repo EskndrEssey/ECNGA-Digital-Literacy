@@ -199,3 +199,26 @@ body.blank::after{content:'';position:fixed;inset:0;background:#000;z-index:999}
 .flags{flex:0 0 200px}
 .mk{font-size:calc(13px * (var(--fs) + .1))}
 .slide .art:has(.mk){justify-content:flex-start}
+
+/* robot game */
+.rgoal{font-weight:800;margin:6px 0 10px}
+.rgrid{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(100%,min(46vh,360px));aspect-ratio:1;margin:0 auto;background:#cfe7ff;padding:4px;border-radius:16px}
+.rc{background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:min(5vh,2rem)}
+.rc.wall{background:#ffe0c2}
+.robo{position:absolute;width:calc((100% - 8px) / var(--n));height:calc((100% - 8px) / var(--n));margin:4px;display:flex;align-items:center;justify-content:center;font-size:min(5.4vh,2.2rem);transition:left .3s,top .3s;pointer-events:none;box-sizing:border-box}
+.robo.bump{animation:bump .3s}
+@keyframes bump{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rpal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:8px}
+.rpal .bigbtn,.rctl .bigbtn{margin:4px;padding:10px 18px}
+.rprog{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#f3f6ff;border-radius:14px;padding:8px;margin-top:6px}
+.rchip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:2px 8px;font-weight:800}
+.rhint,.rlim{color:#667;font-weight:700;font-size:.9em}
+.rctl{display:flex;justify-content:center;flex-wrap:wrap}
+
+/* binary lamps */
+.bgoal{font-weight:800;margin:6px 0 12px;font-size:1.1em}
+.bits{display:flex;justify-content:center;gap:14px}
+.bit{width:min(18vw,110px);aspect-ratio:1;border-radius:20px;border:4px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900}
+.bit .bl{font-size:2.2em;line-height:1}.bit .bv{font-size:1.2em;color:#556}
+.bit.on{background:#ffe27a;border-color:#e09b00;box-shadow:0 0 22px #ffd23f}
+.bsum{font-size:3.2em;font-weight:900;text-align:center;margin:6px 0}
