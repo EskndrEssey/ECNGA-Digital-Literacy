@@ -2,13 +2,13 @@
 
 /* ===== WELCOME ===== */
 add({ch:0, lay:'hero', title:'Digital Foundations and AI for Adults',
-  text:`A friendly, step-by-step course from the <b>Eritrean Community New Generation Association (ECNGA)</b>.<br><br>First you learn the <b>basics</b> of computers and the internet. Then you learn what <b>artificial intelligence</b> is and how to use it safely in everyday life.`,
+  text:`A friendly, step-by-step course from the <b>Eritrean Community New Generation Association (ECNGA)</b>.<br><br>First you learn the <b>basics</b> of computers and the internet, and <b>how computers really work</b>. Then you learn what <b>artificial intelligence</b> is and how to use it safely in everyday life.`,
   tipT:'😊 No experience needed', tip:`Go at your own pace. You cannot break anything by clicking here. Ask your instructor or helper whenever you like.`,
   art:() => scene('💻', ['🌍','✉️','🤖','🛡️','📱','⭐'], 130)});
 
 slide(0, 'How to use this course', `Press the big green <b>Next</b> button to go on, and <b>Back</b> to go back.<br><br>Press <b>🔊 Read to me</b> to hear a page read out loud. Press <b>A+</b> to make the words bigger.`, ['👆','◀','▶','🔊','🔠'], `The arrow keys <b>◀ ▶</b> on the keyboard also move between pages.`, '⌨️ Keyboard shortcut');
 
-slide(0, 'Your 3 sessions', `<b>Session 1:</b> Computer and internet basics, digital footprint, scams and security.<br><b>Session 2:</b> Understanding AI and the tools you can try.<br><b>Session 3:</b> Using AI in daily life, safely.<br><br>At the end you receive a <b>certificate</b>.`, ['🏆','1️⃣','2️⃣','3️⃣','📜','🎉'], `Each session ends with one <b>handout</b> you can fill in and print.`, '📄 Handouts');
+slide(0, 'Your 4 sessions', `<b>Session 1:</b> Computer and internet basics, digital footprint, scams and security.<br><b>Session 2:</b> How computers work: binary, the history of computers and the internet, and coding.<br><b>Session 3:</b> Understanding AI and the tools you can try.<br><b>Session 4:</b> Using AI in daily life, safely.<br><br>At the end you receive a <b>certificate</b>.`, ['🏆','1️⃣','2️⃣','3️⃣','4️⃣','📜'], `Each session ends with one <b>handout</b> you can fill in and print.`, '📄 Handouts');
 
 /* ===== SESSION 1 ===== */
 chap(1, `Let us start at the beginning: the parts of a computer and the internet. Then learn what a digital footprint is, how scams work, and how to protect your accounts with strong passwords and verification codes.`, ['Computer parts','Mouse and keyboard','Desktop and files','The internet','Searching','Email','Digital footprint','Scams','Passwords and codes']);
@@ -197,14 +197,149 @@ add(Object.assign({ch:1}, handout(1, {ch:1, title:'Computer and Internet Basics'
   quiz:[{q:'A search engine is…',o:['A website that finds other websites','A kind of printer','A password'],a:0},{q:'A folder holds…',o:['Files','Electricity','Passwords'],a:0},{q:'Official US government sites usually end in…',o:['.gov','.fun','.xyz'],a:0},{q:'A verification code should be shared with…',o:['Nobody','The caller','Your neighbor'],a:0}],
   hw:['Practice 10 minutes: open a browser, search, open two results and go back.','Write one question you want to learn about.','Ask a family member to show you one thing they do on a computer.']})));
 
-/* ===== SESSION 2 ===== */
-chap(2, `Artificial intelligence is already around you. Let us learn what it is, what tools exist, and how to talk to one.`, ['What is AI?','AI around you','AI tools','Types of AI','Your first prompt']);
+/* ===== SESSION 2: HOW COMPUTERS WORK ===== */
+chap(2, `Now we look inside. How does a computer really work? How does it store everything with 0 and 1? How did computers and the internet begin? What is coding, and how do computers help us?`, ['Four jobs','CPU and memory','Operating system','Binary','History','How the internet works','Coding','How computers help']);
 
-slide(2, 'What is artificial intelligence?', `<b>Artificial intelligence (AI)</b> means computer programs that can do jobs that usually need human thinking: understanding speech, recognizing pictures, translating, writing.<br><br>AI learned from a very large number of examples.`, ['🤖','🧠','💬','🖼️','🌍','📚'], `Think of AI as a very well-read assistant. It is fast and helpful, but it can make mistakes with confidence. <b>You are the boss.</b>`, '🧠 Think of it like this');
+slide(2, 'The four jobs of every computer', `Every computer, from a phone to a big office machine, does the same four jobs:<br><b>1. Input:</b> it takes in what you type, click, touch or say.<br><b>2. Process:</b> its brain, the CPU, works on it.<br><b>3. Output:</b> it shows you the result on a screen, speaker or printer.<br><b>4. Storage:</b> it keeps your files for later.<br>A computer is a very fast machine that follows instructions. It does not think for itself.`, ['⌨️','🧠','🖥️','💾','🔁','📱'], `Whenever you use a device, ask: what is the input, and what is the output?`, '🧠 A good question');
 
-slide(2, 'Normal software and AI', `A <b>calculator</b> follows fixed rules and always gives the same answer.<br><br><b>AI</b> finds patterns in many examples, so it can answer many kinds of questions and even <b>create</b> new text and pictures. That is called <b>generative AI</b>.`, ['🧮','🤖','✍️','🎨','🎬','🎙️'], `You ask in your own words. That request is called a <b>prompt</b>.`, '💬 What is a prompt?');
+wslide(2, 'Watch a computer work', `Follow one letter from the keyboard to the screen, and then into a saved file. Press <b>Next step</b> for each stage, or <b>Play all</b>.`,
+  W.flow('🔑 The journey of the letter A', {
+    nodes:[{id:'kb',icon:'⌨️',label:'Keyboard',x:11,y:50},{id:'cpu',icon:'🧠',label:'CPU',x:42,y:50},{id:'ram',icon:'📝',label:'RAM',x:42,y:14},{id:'scr',icon:'🖥️',label:'Monitor',x:84,y:50},{id:'sto',icon:'🗄️',label:'Storage',x:42,y:86}],
+    steps:[
+      {hl:['kb'],from:'kb',pk:'key A',cap:'You press the <b>A</b> key. A switch under the key closes and the keyboard notices. This is the <b>input</b>.'},
+      {from:'kb',to:'cpu',pk:'01000001',cap:'The keyboard sends the letter as a code of 0s and 1s. The code <b>01000001</b> means the letter A.'},
+      {hl:['cpu'],from:'cpu',pk:'thinking…',cap:'The <b>CPU</b> (the brain) reads the code and decides what to do: this is a letter to show and to keep. This is the <b>processing</b>.'},
+      {from:'cpu',to:'ram',pk:'A',cap:'The CPU places the letter in <b>RAM</b>, the working memory. RAM is very fast, so your document is ready to use right now.'},
+      {from:'cpu',to:'scr',pk:'A',cap:'The CPU also sends the letter to the <b>monitor</b>. The screen lights tiny dots (pixels) to draw an A that you can see. This is the <b>output</b>.'},
+      {from:'ram',to:'sto',hl:['ram','cpu','sto'],pk:'📄 file',cap:'You click <b>Save</b>. The computer copies your document from RAM to <b>storage</b> (the hard drive or SSD).'},
+      {hl:['ram','sto'],pk:null,cap:'Now the power goes off. <b>RAM is wiped</b>, but <b>storage keeps your file</b>. This is why we save our work.'}]}),
+  `All these steps happen in a tiny fraction of a second.`, '⚡ Very fast', 'spotl');
 
-wslide(2, 'AI in your daily life', `You may use AI already. Tap each example: is it AI?`,
+slide(2, 'The CPU: the brain', `The <b>CPU</b> (Central Processing Unit) is a small chip that carries out instructions.<br>It does very simple steps, like adding two numbers, but it does <b>billions of them every second</b>.<br>Its speed is measured in <b>GHz</b>. 3 GHz means about 3 billion steps per second.<br>Many CPUs have several <b>cores</b>. Each core is like one worker, so more cores can do more jobs at the same time.`, ['🧠','⚡','🔢','👷','💻','🌡️'], `A CPU gets hot, which is why computers have fans.`, '🌡️ Why the fan?');
+
+slide(2, 'Memory: RAM and storage', `<b>RAM</b> is the computer's <b>working memory</b>. It is like the top of your desk: fast, but small, and it is cleared when the power goes off.<br><b>Storage</b> (hard drive or SSD) is the <b>long-term memory</b>. It is like a filing cabinet: bigger, a bit slower, and it keeps your files with the power off.<br>When you open a program, the computer copies it from storage to RAM so it runs quickly.`, ['📝','🗄️','⚡','💾','🔌','🖥️'], `A computer with more RAM can keep more programs open at the same time.`, '💡 Buying tip');
+
+wslide(2, 'RAM or storage?', `Which kind of memory is it? Sort each one.`,
+  W.sorter('Which memory?', [{n:'📝 RAM',c:'#2f80ed'},{n:'🗄️ Storage',c:'#ff8a00'}], [
+    {t:'Your photos, kept for years', b:1, why:'Photos are saved in storage.'},
+    {t:'The page you are typing, not yet saved', b:0, why:'It is only in RAM until you save.'},
+    {t:'Everything that disappears when the power goes off', b:0, why:'RAM is wiped when the power is off.'},
+    {t:'A solid-state drive (SSD)', b:1, why:'An SSD is storage.'},
+    {t:'The programs that are open right now', b:0, why:'Open programs run from RAM.'}]),
+  `Saving moves your work from RAM to storage.`, '💾 Remember');
+
+slide(2, 'The operating system: the manager', `The <b>operating system (OS)</b> is the main software. Windows, macOS, Android and iOS are operating systems.<br>It runs the computer like a manager:<br>• It <b>starts programs</b> and shares the memory between them.<br>• It <b>keeps your files</b> in folders.<br>• It <b>talks to the hardware</b>: screen, keyboard, printer, Wi-Fi.<br>• It <b>protects you</b> with accounts, passwords and updates.<br>Without an OS, a computer is just a box of parts.`, ['🪟','📁','🖨️','🔐','🔄','📶'], `Updates fix problems and security holes. Install them when your computer asks.`, '🔄 Updates matter');
+
+vslide(2, 'The layers of a computer', `Think of a computer in three layers. You use the top layer. Each layer depends on the one below.`,
+  `<div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;font-weight:800;text-align:center">
+   <div style="background:#e8f1ff;border:3px solid #2f80ed;border-radius:14px;padding:14px">📱 <b>Apps</b><br><span style="font-weight:600">Word, browser, email, games</span></div>
+   <div style="text-align:center;color:#999">▲ ask for help ▼</div>
+   <div style="background:#fff2d9;border:3px solid #ff8a00;border-radius:14px;padding:14px">🪟 <b>Operating system</b><br><span style="font-weight:600">Windows, macOS, Android, iOS</span></div>
+   <div style="text-align:center;color:#999">▲ controls ▼</div>
+   <div style="background:#e5f7ea;border:3px solid #23a455;border-radius:14px;padding:14px">🧠 <b>Hardware</b><br><span style="font-weight:600">CPU, RAM, storage, screen, keyboard</span></div></div>`,
+  `When you click a button in an app, the app asks the OS, and the OS tells the hardware what to do.`, '🔗 Teamwork');
+
+slide(2, 'Everything is 0 and 1', `A computer is built from billions of tiny switches. A switch is either <b>on</b> or <b>off</b>.<br><b>On = 1. Off = 0.</b><br>Counting with only these two digits is called <b>binary</b>.<br>Every letter, photo, song, video and app is stored as a long row of 0s and 1s.<br>One 0 or 1 is called a <b>bit</b>. Eight bits make a <b>byte</b>, enough for one letter.`, ['1️⃣','0️⃣','💡','🔢','🎵','🖼️'], `We use 10 digits (0 to 9) because we have 10 fingers. A computer has only two states, so it uses 2.`, '🖐️ Why we use 10');
+
+wslide(2, 'Count in binary', `Each lamp has a value: <b>128, 64, 32, 16, 8, 4, 2, 1</b>. Turn lamps on and add them up. Make each number in the challenge.`,
+  W.bits('💡 Binary lamps', [5, 12, 65, 100, 200], 8),
+  `Each lamp is worth double the one on its right. With 8 lamps you can make any number from 0 to 255.`, '✖️ Doubling', 'spotl');
+
+wslide(2, 'Letters are numbers too', `Every letter has its own number code. Type a short word and see the 8 bits for each letter. The yellow squares are the 1s.`,
+  W.ascii('🔤 Your word in binary', 'Hi'), `Notice that a capital A and a small a have different codes.`, '🔠 Try it', 'spotl');
+
+wslide(2, 'Pictures are numbers too', `A photo is a grid of tiny squares called <b>pixels</b>. Each pixel is stored as a number. Click the squares to draw, and watch the 0s and 1s change.`,
+  W.pixels('🖼️ Draw with 0s and 1s'), `A phone photo has millions of pixels, and each one also stores its color.`, '📷 Real photos', 'spotl');
+
+slide(2, 'Bits, bytes and storage sizes', `A <b>byte</b> (8 bits) stores one letter. We count bigger amounts in steps of about 1,000:<br><b>KB</b> (kilobyte): about a page of text, a few KB.<br><b>MB</b> (megabyte): a photo or a song, a few MB.<br><b>GB</b> (gigabyte): a movie, or all the apps on a phone, several GB.<br><b>TB</b> (terabyte): 1,000 GB, a large hard drive.`, ['🔤','📄','📷','🎬','💾','📦'], `A phone with 128 GB can hold tens of thousands of photos.`, '📱 Your phone');
+
+wslide(2, 'Match the size', `Match each thing to about how much storage it needs.`,
+  W.match('How big is it?', [['📄 A page of plain text','A few KB'],['📷 A phone photo','A few MB'],['🎬 A full movie','Several GB'],['💽 A big hard drive','1 TB or more']]),
+  `More pixels, more sound, or longer video means a bigger file.`, '📏 Rule of thumb');
+
+wslide(2, 'Binary quiz', `Check what you know about 0 and 1.`,
+  W.quizset('🔢 Binary quiz', [
+    {q:'Which two digits does a computer use?', o:['0 and 1','1 and 2','0 and 9'], a:0, why:'Binary uses only 0 and 1.'},
+    {q:'How many bits are in one byte?', o:['2','8','100'], a:1, why:'8 bits make a byte.'},
+    {q:'Lamps 4 and 1 are on. What number is that?', o:['5','41','14'], a:0, why:'4 + 1 = 5.'},
+    {q:'What is a pixel?', o:['A tiny square of a picture','A type of virus','A computer part'], a:0, why:'Pictures are made from pixels.'}]));
+
+wslide(2, 'The history of computers', `Tap to see how computers changed from huge machines to the phone in your pocket.`,
+  W.steps('🕰️ From rooms to pockets', ['<b>1940s:</b> The first electronic computers, like <b>ENIAC</b>, filled a whole room and weighed many tons. They used thousands of glass tubes.','<b>1947:</b> The <b>transistor</b> was invented. It is a tiny switch that replaced the big glass tubes.','<b>1971:</b> The first <b>microprocessor</b> put a whole CPU on one small chip.','<b>1981 and 1984:</b> The <b>IBM Personal Computer</b> and the <b>Apple Macintosh</b> brought computers to offices and homes. The Mac made the mouse and windows popular.','<b>1990s:</b> Windows spread and computers became cheap. The web arrived.','<b>2007:</b> The <b>smartphone</b> era began. Apps put a computer in every pocket.','<b>Today:</b> A basic phone is far more powerful than the room-sized computers of the 1940s.']),
+  `Each new invention made computers smaller, faster and cheaper.`, '📉 Smaller and faster', 'spotl');
+
+wslide(2, 'The history of the internet', `Tap to follow the story of the internet, one step at a time.`,
+  W.steps('🌍 How the internet began', ['<b>1960s:</b> Scientists in the USA joined a few computers into a network called <b>ARPANET</b>, so they could share information.','<b>1969:</b> The first message was sent between two computers. It was meant to say "LOGIN", but the system stopped after "LO".','<b>1971:</b> The first <b>email</b> was sent and the <b>@</b> sign was chosen for addresses.','<b>1983:</b> Networks agreed on shared rules, called <b>TCP/IP</b>, so they could talk to each other. The modern <b>internet</b> was born.','<b>1989 to 1991:</b> Tim Berners-Lee invented the <b>World Wide Web</b>. The first website went online in 1991.','<b>1993 to 1998:</b> Web <b>browsers</b> made the web easy to use, and search engines like <b>Google</b> (1998) helped people find things.','<b>2000s:</b> Social media and smartphones. <b>Today:</b> More than five billion people are online.']),
+  `The internet is the network. The web is one of the things that runs on it. Email is another.`, '🛣️ Roads and places', 'spotl');
+
+wslide(2, 'Watch the internet work', `What happens when you type a web address and press Enter? Follow the request.`,
+  W.flow('🌐 Opening a website', {
+    nodes:[{id:'pc',icon:'💻',label:'Your computer',x:10,y:72},{id:'rt',icon:'📡',label:'Router',x:32,y:72},{id:'net',icon:'☁️',label:'Internet',x:58,y:72},{id:'srv',icon:'🗄️',label:'Web server',x:88,y:72},{id:'dns',icon:'📖',label:'DNS',x:45,y:20}],
+    steps:[
+      {hl:['pc'],cap:'You type a web address, like <b>www.google.com</b>, and press Enter. Your browser needs to find that website.'},
+      {from:'pc',to:'rt',pk:'google.com?',cap:'Your request goes to your <b>router</b>, the box at home that connects you to the internet, by Wi-Fi or cable.'},
+      {from:'rt',to:'dns',pk:'Where is it?',cap:'The request is sent to a <b>DNS</b> server. DNS is the internet\'s <b>address book</b>. It turns names into number addresses.'},
+      {from:'dns',to:'rt',pk:'203.0.113.5',cap:'DNS answers with a number address, called an <b>IP address</b>. (This one is only an example.)'},
+      {from:'rt',to:'srv',hl:['rt','net','srv'],pk:'Page please',cap:'Your request travels across the <b>internet</b>, passing through many cables and computers, to the website\'s computer, called a <b>server</b>.'},
+      {from:'srv',to:'rt',hl:['srv','net','rt'],pk:'📦📦📦',cap:'The server cuts the web page into many small <b>packets</b> and sends them back. Packets can travel by different routes.'},
+      {from:'rt',to:'pc',pk:'📦📦📦',cap:'The packets arrive at your router and then your computer.'},
+      {hl:['pc'],cap:'Your browser puts the packets back together in the right order and <b>shows the page</b>. All of this takes a fraction of a second.'}]}),
+  `A request can go around the world and back in less than a second.`, '🌍 Around the world', 'spotl');
+
+wslide(2, 'Internet words', `Match each word to its meaning.`,
+  W.match('Internet words', [['🌐 Internet','The worldwide network of connected computers'],['🌍 World Wide Web','Websites you visit with a browser'],['📖 DNS','Turns a web name into a number address'],['🗄️ Server','A computer that stores a website and sends it to you']]),
+  `Email and video calls also use the internet, but they are not the web.`, '✉️ Not only the web');
+
+vslide(2, 'What coding looks like', `<b>Coding</b> is writing instructions for a computer. A list of instructions is a <b>program</b>. People who write them are <b>programmers</b>.<br>Computers do exactly what the instructions say, in order. This small program is written in a language called Python.`,
+  `<div style="font-family:monospace;font-size:1.05em;display:flex;flex-direction:column;gap:10px">
+   <div style="background:#1f2430;color:#e8e8e8;border-radius:14px;padding:14px;line-height:1.6"><span style="color:#8bd5ff">name</span> = <span style="color:#ffd479">"Hana"</span><br><span style="color:#ff9f7a">print</span>(<span style="color:#ffd479">"Hello, "</span> + name)</div>
+   <div style="text-align:center">⬇️ the computer runs it ⬇️</div>
+   <div style="background:#e5f7ea;border:3px solid #23a455;border-radius:14px;padding:14px;font-weight:800">Hello, Hana</div></div>`,
+  `Programming languages include Python, JavaScript and Java. They are all ways to give instructions.`, '🗣️ Many languages');
+
+vslide(2, 'Deciding: if this, then that', `Programs make decisions with <b>if</b> and <b>else</b>. A program can check something and choose what to do. This is how a login page works.`,
+  `<div style="font-family:monospace;font-size:1em;display:flex;flex-direction:column;gap:10px">
+   <div style="background:#1f2430;color:#e8e8e8;border-radius:14px;padding:14px;line-height:1.7"><span style="color:#ff9f7a">if</span> password is correct:<br>&nbsp;&nbsp;open the account<br><span style="color:#ff9f7a">else</span>:<br>&nbsp;&nbsp;show "Try again"</div>
+   <div style="display:flex;gap:10px"><div style="flex:1;background:#e5f7ea;border:3px solid #23a455;border-radius:14px;padding:10px;text-align:center;font-weight:800">✅ Correct<br>Account opens</div><div style="flex:1;background:#ffe9ee;border:3px solid #e53965;border-radius:14px;padding:10px;text-align:center;font-weight:800">❌ Wrong<br>Try again</div></div></div>`,
+  `Almost every app uses if and else thousands of times.`, '🔐 Like a login');
+
+wslide(2, 'Program the robot', `Help the robot reach the star. Build a program with the arrows, then press <b>Run</b>. This is how programmers think: plan the steps, run them, and fix any mistakes.`,
+  W.robot('🤖 Robot game: walls', {goalText:'Goal: reach the ⭐ without hitting walls', start:[0,4], goal:[4,0], walls:[[1,3],[1,4],[3,0],[3,1]]}),
+  `A mistake in a program is called a <b>bug</b>. Fixing it is called <b>debugging</b>.`, '🐛 Bugs', 'spotl');
+
+wslide(2, 'Loops: repeat without rewriting', `A <b>loop</b> repeats steps. You only get <b>4 blocks</b>, so use the 🔁 repeat blocks to cross the grid.`,
+  W.robot('🤖 Robot game: loops', {goalText:'Goal: reach the ⭐ in the bottom right corner with 4 blocks', start:[0,0], goal:[4,4], loops:true, limit:4}),
+  `Computers are good at repeating. They never get tired or bored.`, '🔁 Loops', 'spotl');
+
+wslide(2, 'How an app is made', `Tap to see the steps that turn an idea into an app.`,
+  W.steps('📱 From idea to app', ['<b>1. Idea:</b> What problem will it solve? Who will use it?','<b>2. Design:</b> Draw the screens and plan how they connect.','<b>3. Code:</b> Programmers write the instructions.','<b>4. Test:</b> People try it and find bugs.','<b>5. Release:</b> It goes into the app store.','<b>6. Update:</b> Bugs are fixed and new features are added over time.']),
+  `That is why apps ask you to update. Updates fix bugs and security problems.`, '🔄 Updates');
+
+slide(2, 'How computers help us', `Computers do jobs that are hard, slow or dangerous for people.<br><b>Health:</b> scans show doctors inside the body, and records are kept safe.<br><b>Money:</b> banks, payments and sending money to family abroad.<br><b>Work:</b> writing, accounting, planning and running machines.<br><b>Learning:</b> classes, books and videos from anywhere.<br><b>Staying connected:</b> messages and video calls with family far away.<br><b>Transport:</b> maps, traffic lights, flights and delivery tracking.`, ['🏥','🏦','💼','📚','📞','🚌'], `For many families, a video call is the way to stay close across countries.`, '🌍 Connected families');
+
+wslide(2, 'Match the helper', `Match each area of life to how computers help.`,
+  W.match('How computers help', [['🏥 Health','Scans and secure patient records'],['🏦 Money','Online banking and payments'],['📞 Family abroad','Video calls and messages'],['🚦 Transport','Maps and traffic lights']]),
+  `Which of these do you already use?`, '🗣️ Discuss');
+
+slide(2, 'What computers cannot do', `Computers are powerful, but they have limits.<br>• They do <b>exactly what they are told</b>. If the instructions are wrong, the result is wrong. Programmers say <b>"garbage in, garbage out"</b>.<br>• They can be <b>wrong</b> or <b>break</b>, so back up important files.<br>• They do not have <b>judgment or feelings</b>. People must decide how to use them well and safely.`, ['⚠️','💾','🔧','🧑','🤝','✅'], `Keep a second copy of important photos and documents, for example on a USB drive.`, '💾 Back up');
+
+wslide(2, 'Session 2 quiz', `Show what you learned about how computers work.`,
+  W.quizset('🧠 How computers work quiz', [
+    {q:'What are the four jobs of a computer?', o:['Input, process, output, storage','Open, close, push, pull','Type, print, scan, copy'], a:0, why:'Input, process, output and storage.'},
+    {q:'What happens to RAM when the power goes off?', o:['It is wiped','It is saved forever','It becomes storage'], a:0, why:'RAM is wiped. Storage keeps files.'},
+    {q:'What does the operating system do?', o:['Manages the computer, files and programs','Only plays music','Only connects to Wi-Fi'], a:0, why:'The OS manages everything, like a manager.'},
+    {q:'What does DNS do?', o:['Turns a web name into a number address','Stores your photos','Blocks viruses'], a:0, why:'DNS is the internet\'s address book.'},
+    {q:'What is a bug?', o:['A mistake in a program','A new app','A type of cable'], a:0, why:'A bug is a mistake. Fixing it is debugging.'},
+    {q:'Which year did the World Wide Web go online (first website)?', o:['1991','1951','2011'], a:0, why:'The first website went online in 1991.'}]));
+
+/* ===== SESSION 3 ===== */
+chap(3, `Artificial intelligence is already around you. Let us learn what it is, what tools exist, and how to talk to one.`, ['What is AI?','AI around you','AI tools','Types of AI','Your first prompt']);
+
+slide(3, 'What is artificial intelligence?', `<b>Artificial intelligence (AI)</b> means computer programs that can do jobs that usually need human thinking: understanding speech, recognizing pictures, translating, writing.<br><br>AI learned from a very large number of examples.`, ['🤖','🧠','💬','🖼️','🌍','📚'], `Think of AI as a very well-read assistant. It is fast and helpful, but it can make mistakes with confidence. <b>You are the boss.</b>`, '🧠 Think of it like this');
+
+slide(3, 'Normal software and AI', `A <b>calculator</b> follows fixed rules and always gives the same answer.<br><br><b>AI</b> finds patterns in many examples, so it can answer many kinds of questions and even <b>create</b> new text and pictures. That is called <b>generative AI</b>.`, ['🧮','🤖','✍️','🎨','🎬','🎙️'], `You ask in your own words. That request is called a <b>prompt</b>.`, '💬 What is a prompt?');
+
+wslide(3, 'AI in your daily life', `You may use AI already. Tap each example: is it AI?`,
   W.sorter('AI or not?', [{n:'🤖 Uses AI',c:'#7c4dff'},{n:'⚙️ Normal rules',c:'#4f5578'}], [
     {t:'Your phone\'s voice assistant answering a question', b:0, why:'It understands your speech with AI.'},
     {t:'A pocket calculator', b:1, why:'It follows fixed rules.'},
@@ -214,21 +349,21 @@ wslide(2, 'AI in your daily life', `You may use AI already. Tap each example: is
     {t:'A translator app turning speech into another language', b:0, why:'AI translates.'}]),
   `AI also helps in healthcare, banks, schools and shops.`, '🏥 Everywhere');
 
-slide(2, 'How AI affects life', `<b>School:</b> tutoring, translation, practice.<br><b>Work:</b> drafting, scheduling, customer service.<br><b>Communication:</b> translating messages.<br><b>Health:</b> helps doctors read scans. People still decide.<br><b>Daily life:</b> reminders, directions, shopping help.`, ['🎓','💼','💬','🏥','🛒','📍'], `AI helps people. It should not replace your own judgment.`, '🤝 Helper, not boss');
+slide(3, 'How AI affects life', `<b>School:</b> tutoring, translation, practice.<br><b>Work:</b> drafting, scheduling, customer service.<br><b>Communication:</b> translating messages.<br><b>Health:</b> helps doctors read scans. People still decide.<br><b>Daily life:</b> reminders, directions, shopping help.`, ['🎓','💼','💬','🏥','🛒','📍'], `AI helps people. It should not replace your own judgment.`, '🤝 Helper, not boss');
 
-wslide(2, 'Meet the AI assistants', `There is not just one AI. Match each tool to what it is generally known for. <i>Tools and features change, so your instructor will show what is available today.</i>`,
+wslide(3, 'Meet the AI assistants', `There is not just one AI. Match each tool to what it is generally known for. <i>Tools and features change, so your instructor will show what is available today.</i>`,
   W.match('Tool and strength', [['ChatGPT','General questions, writing, explaining'],['Google Gemini','Works with Google services'],['Microsoft Copilot','Everyday help in Windows and Microsoft apps'],['Claude','Writing and explaining, long documents'],['Perplexity','Research answers that show sources'],['NotebookLM','Learning from documents you give it']]),
   `You do not need to learn them all. Try one or two.`, '🧭 Start small');
 
-wslide(2, 'Types of AI tools', `AI is more than chat. Match the job to the kind of tool.`,
+wslide(3, 'Types of AI tools', `AI is more than chat. Match the job to the kind of tool.`,
   W.match('Job and tool type', [['Make a picture from words','Image generation'],['Turn speech into text','Voice and audio AI'],['Change English to another language','Translation AI'],['Draft a slide outline','Productivity AI'],['Find and summarize information','Research AI']]),
   `Others include video creation and AI-powered search.`, '🎬 There is more');
 
-vslide(2, 'A weak prompt and a strong prompt', `The same assistant gives very different answers. The difference is <b>your instructions</b>.<ul><li><b>Weak:</b> short and vague. The answer is generic.</li><li><b>Strong:</b> says who it is for, what you want, and how it should look.</li><li>If the answer is not right, <b>reply and ask for a change</b>. It is a conversation.</li></ul>`,
+vslide(3, 'A weak prompt and a strong prompt', `The same assistant gives very different answers. The difference is <b>your instructions</b>.<ul><li><b>Weak:</b> short and vague. The answer is generic.</li><li><b>Strong:</b> says who it is for, what you want, and how it should look.</li><li>If the answer is not right, <b>reply and ask for a change</b>. It is a conversation.</li></ul>`,
   PH.ai([{u:1,t:'<b>Weak:</b> write about a meeting'},{t:'Meetings are gatherings where people discuss topics…'}]) + '<div style="height:12px"></div>' + PH.ai([{u:1,t:'<b>Strong:</b> Write a friendly 5-line email to my church team. Remind them the meeting is Saturday at 10 AM in the hall. Ask them to bring chairs.'},{t:'Hello team, a quick reminder that we meet this Saturday at 10 AM in the hall. Please bring a chair if you can. Thank you!'}]),
   `Check every answer yourself before you use it. AI can make mistakes.`, '✅ Always check', 'Made-up examples of a prompt and a reply');
 
-wslide(2, 'Writing a good prompt', `A good prompt says <b>what you want</b>, <b>who it is for</b> and <b>how you want it</b>. Which prompt is better?`,
+wslide(3, 'Writing a good prompt', `A good prompt says <b>what you want</b>, <b>who it is for</b> and <b>how you want it</b>. Which prompt is better?`,
   W.sorter('Good or weak prompt?', [{n:'✅ Good prompt',c:'#23a455'},{n:'🤷 Too vague',c:'#e0344f'}], [
     {t:'"Tell me about taxes."', b:1, why:'Too broad. Say what you need.'},
     {t:'"Explain what a tax refund is in simple words, in 5 short points."', b:0, why:'Clear, simple and in a format.'},
@@ -236,40 +371,40 @@ wslide(2, 'Writing a good prompt', `A good prompt says <b>what you want</b>, <b>
     {t:'"Write a polite email to my landlord asking to fix a leaking sink. I am free on weekday evenings."', b:0, why:'Clear task, tone and details.'}]),
   `Follow-ups help: "Make it shorter", "Explain it more simply", "Give an example".`, '🔁 Follow-ups');
 
-wslide(2, 'Try it yourself', `Open an AI assistant your instructor chose and do these steps.`,
+wslide(3, 'Try it yourself', `Open an AI assistant your instructor chose and do these steps.`,
   W.check('Your first conversation', ['Ask: <b>"What is artificial intelligence? Explain it like I am new to computers."</b>','Ask a follow-up: <b>"Give me two everyday examples."</b>','Ask: <b>"Make the explanation shorter."</b>','Ask for a message: <b>"Write a short thank-you note to a friend who helped me move."</b>','Never type a password, bank number or ID number.']),
   `If an AI answer looks wrong, ask again, or check a trusted website.`, '⚠️ Check it');
 
-wslide(2, 'Session 2 quiz', `Show what you learned.`,
+wslide(3, 'Session 2 quiz', `Show what you learned.`,
   W.quizset('🧠 Quick quiz', [
     {q:'What is a prompt?', o:['The question or instruction you type','A kind of password','A printer'], a:0, why:'It is what you ask the AI.'},
     {q:'Which tool is known for showing sources in research answers?', o:['Perplexity','A calculator','A spreadsheet'], a:0, why:'Perplexity is built for research with sources.'},
     {q:'Can AI make mistakes?', o:['Yes, so check important facts','No, never','Only on Mondays'], a:0, why:'Always check important facts.'},
     {q:'Which is NOT a kind of AI tool?', o:['Image generation','Translation','A light bulb'], a:2, why:'A light bulb has no AI.'}]));
 
-add(Object.assign({ch:2}, handout(2, {ch:2, title:'Understanding AI and AI Tools',
+add(Object.assign({ch:3}, handout(2, {ch:3, title:'Understanding AI and AI Tools',
   words:[['AI','Computer programs that do tasks needing human-like thinking'],['Generative AI','AI that creates text, pictures, audio or video'],['Prompt','What you type to ask AI'],['Assistant','A chat tool you can talk to']],
   remember:['A good prompt says what, who for and how.','Ask follow-ups to improve answers.','AI can be wrong. Check important facts.','Never type passwords, bank numbers or ID numbers.'],
   qs:['Where have you already used AI?','Write one prompt you would like to try.','Which kind of AI tool would help you most, and why?'],
   quiz:[{q:'Generative AI can…',o:['Create new text or pictures','Only add numbers','Charge a phone'],a:0},{q:'A weak prompt is…',o:['"Tell me about taxes."','"Explain taxes in 5 simple points."','A prompt with details'],a:0},{q:'Who is the boss?',o:['You','The AI','The Wi-Fi'],a:0}],
   hw:['Ask an AI assistant one question about something you want to know.','Try the follow-up "Explain it more simply."','Write down whether you trust the answer and why.']})));
 
-/* ===== SESSION 3 ===== */
-chap(3, `Now use AI for real jobs: messages, learning, daily life, creative ideas and work. And do it safely.`, ['Communication','Learning','Daily life','Creative','Work','Safety']);
+/* ===== SESSION 4 ===== */
+chap(4, `Now use AI for real jobs: messages, learning, daily life, creative ideas and work. And do it safely.`, ['Communication','Learning','Daily life','Creative','Work','Safety']);
 
-slide(3, 'Communication with AI', `AI can <b>draft emails</b>, <b>fix grammar</b>, <b>translate</b> a message, and <b>explain a confusing letter</b> in simple words.<br><br>Always <b>read and change</b> the draft before you send it.`, ['✉️','✍️','🌍','📃','👀','✅'], `Example: "Write a polite email to my landlord asking to fix a leaking sink."`, '💬 Try this prompt');
+slide(4, 'Communication with AI', `AI can <b>draft emails</b>, <b>fix grammar</b>, <b>translate</b> a message, and <b>explain a confusing letter</b> in simple words.<br><br>Always <b>read and change</b> the draft before you send it.`, ['✉️','✍️','🌍','📃','👀','✅'], `Example: "Write a polite email to my landlord asking to fix a leaking sink."`, '💬 Try this prompt');
 
-slide(3, 'Learning with AI', `Ask AI to <b>explain</b> a topic, <b>summarize</b> an article, give you <b>new vocabulary</b>, or <b>practice English</b> with you one question at a time.`, ['📚','🧠','🗣️','📝','🎓','💬'], `Example: "Practice English with me. Ask one question at a time and correct my answers kindly."`, '🗣️ English practice');
+slide(4, 'Learning with AI', `Ask AI to <b>explain</b> a topic, <b>summarize</b> an article, give you <b>new vocabulary</b>, or <b>practice English</b> with you one question at a time.`, ['📚','🧠','🗣️','📝','🎓','💬'], `Example: "Practice English with me. Ask one question at a time and correct my answers kindly."`, '🗣️ English practice');
 
-slide(3, 'Everyday life with AI', `Plan a week of meals, make a shopping list, organize a schedule, compare two phone plans, or get ideas for a birthday.`, ['🛒','🗓️','🍽️','📱','🎂','💡'], `Example: "Make a weekly shopping list for a family of four on a budget."`, '🛍️ Try this prompt');
+slide(4, 'Everyday life with AI', `Plan a week of meals, make a shopping list, organize a schedule, compare two phone plans, or get ideas for a birthday.`, ['🛒','🗓️','🍽️','📱','🎂','💡'], `Example: "Make a weekly shopping list for a family of four on a budget."`, '🛍️ Try this prompt');
 
-slide(3, 'Creative uses and work', `<b>Creative:</b> make a picture of a garden, brainstorm ideas, outline a presentation.<br><br><b>Work and career:</b> improve a resume (without adding anything untrue), understand a job posting, practice interview questions.`, ['🎨','🖼️','📊','💼','📄','🎤'], `Never claim skills or experience that are not yours. AI helps you say true things well.`, '✅ Stay honest');
+slide(4, 'Creative uses and work', `<b>Creative:</b> make a picture of a garden, brainstorm ideas, outline a presentation.<br><br><b>Work and career:</b> improve a resume (without adding anything untrue), understand a job posting, practice interview questions.`, ['🎨','🖼️','📊','💼','📄','🎤'], `Never claim skills or experience that are not yours. AI helps you say true things well.`, '✅ Stay honest');
 
-wslide(3, 'Which tool for the job?', `Match each job to the best kind of AI tool.`,
+wslide(4, 'Which tool for the job?', `Match each job to the best kind of AI tool.`,
   W.match('Job and tool', [['Understand a confusing letter','Assistant (Chat)'],['Check where a fact comes from','Research AI with sources'],['Learn from my own notes','Document AI (like NotebookLM)'],['Say "hello" in another language','Translation AI'],['Create a picture','Image generation']]),
   `Compare two tools for the same job. Different answers are a reason to check.`, '🔍 Compare');
 
-wslide(3, 'AI safety: what is safe to type?', `Sort what you may type into an AI tool.`,
+wslide(4, 'AI safety: what is safe to type?', `Sort what you may type into an AI tool.`,
   W.sorter('Safe to type?', [{n:'✅ OK',c:'#23a455'},{n:'🚫 Never',c:'#e0344f'}], [
     {t:'A question about how interest rates work', b:0, why:'General questions are fine.'},
     {t:'My bank card number', b:1, why:'Never type card or bank numbers.'},
@@ -279,7 +414,7 @@ wslide(3, 'AI safety: what is safe to type?', `Sort what you may type into an AI
     {t:'My medical records or a private legal paper', b:1, why:'Do not upload confidential documents.'}]),
   `AI companies may keep what you type. Treat it like a public place.`, '🔒 Be careful');
 
-wslide(3, 'AI safety: true or false', `Answer each one.`,
+wslide(4, 'AI safety: true or false', `Answer each one.`,
   W.tf('Safety rules', [
     {t:'AI answers are always correct.', a:false, why:'AI can be wrong with confidence.'},
     {t:'A voice on the phone sounding like my relative may still be a fake.', a:true, why:'Scammers can copy voices. Call back on a number you know.'},
@@ -287,17 +422,17 @@ wslide(3, 'AI safety: true or false', `Answer each one.`,
     {t:'I should send an AI-written email without reading it.', a:false, why:'Always read and check first.'},
     {t:'Important facts should be checked on a trusted website.', a:true, why:'Use an official or trusted source.'}]));
 
-wslide(3, 'Your real-life task', `Choose a real task (no private information) and finish this checklist with your helper nearby.`,
+wslide(4, 'Your real-life task', `Choose a real task (no private information) and finish this checklist with your helper nearby.`,
   W.check('My AI mission', ['I wrote a clear prompt (what, who for, how).','I read the answer and asked <b>one follow-up</b>.','I <b>checked one important fact</b> with a trusted source.','I decided what to <b>use or change</b>.','I did <b>not</b> type any private information.']),
   `Ideas: write an email to a school or landlord, understand a made-up bill, plan a week of meals, practice for an interview.`, '💡 Ideas');
 
-wslide(3, 'Session 3 quiz', `One last quiz.`,
+wslide(4, 'Session 3 quiz', `One last quiz.`,
   W.quizset('🧠 Final quiz', [
     {q:'What should you do before sending an AI-written email?', o:['Read and edit it','Send it fast','Add private info'], a:0, why:'You are responsible for what you send.'},
     {q:'Who makes the final decision on health or money matters?', o:['A qualified professional (with you)','The AI','A stranger online'], a:0, why:'AI helps you prepare. People decide.'},
     {q:'What should you never type into an AI tool?', o:['A general question','A password or bank number','A made-up example'], a:1, why:'Keep private information out.'}]));
 
-add(Object.assign({ch:3}, handout(3, {ch:3, title:'Using AI in Everyday Life, Safely',
+add(Object.assign({ch:4}, handout(3, {ch:4, title:'Using AI in Everyday Life, Safely',
   words:[['Draft','A first version you check and change'],['Summarize','Make something shorter'],['Verify','Check with a trusted source'],['Confidential','Private and not for sharing']],
   remember:['Read and change every AI draft.','Check important facts with a trusted source.','No passwords, bank cards, ID numbers or private documents.','Professionals decide health, legal and money matters.'],
   qs:['Write the task you chose, and the prompt you used.','What did you check, and where?','Which AI safety rule is most important for you?'],
@@ -305,5 +440,5 @@ add(Object.assign({ch:3}, handout(3, {ch:3, title:'Using AI in Everyday Life, Sa
   hw:['Use AI once this week on a real task with no private information.','Write down the prompt, the answer you used and one thing you checked.','Tell a friend one AI safety rule.']})));
 
 /* ===== FINISH ===== */
-chap(4, `You finished the course! You can use a computer and the internet, you understand AI and you know how to use it safely.`, ['3 sessions','Certificate']);
-add(certSlide(4, {line:'learning computer and internet basics, understanding artificial intelligence and using it <b>safely in everyday life</b>.', icons:['💻','🌍','🤖','✍️','🛡️']}));
+chap(5, `You finished the course! You can use a computer and the internet, you understand AI and you know how to use it safely.`, ['3 sessions','Certificate']);
+add(certSlide(5, {line:'learning computer and internet basics, understanding artificial intelligence and using it <b>safely in everyday life</b>.', icons:['💻','🌍','🤖','✍️','🛡️']}));

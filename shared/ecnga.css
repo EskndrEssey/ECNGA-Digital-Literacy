@@ -222,3 +222,23 @@ body.blank::after{content:'';position:fixed;inset:0;background:#000;z-index:999}
 .bit .bl{font-size:2.2em;line-height:1}.bit .bv{font-size:1.2em;color:#556}
 .bit.on{background:#ffe27a;border-color:#e09b00;box-shadow:0 0 22px #ffd23f}
 .bsum{font-size:3.2em;font-weight:900;text-align:center;margin:6px 0}
+
+/* animated flow */
+.fl{position:relative;height:min(46vh,390px);background:#f4f9ff;border-radius:18px;margin-top:8px;overflow:hidden}
+.flsvg{position:absolute;inset:0;width:100%;height:100%}
+.flsvg line{stroke:#b9c8e6;stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.fln{position:absolute;transform:translate(-50%,-50%);text-align:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 10px;min-width:86px;transition:.3s;z-index:2}
+.fln.hl{border-color:#e09b00;box-shadow:0 0 20px #ffd23f;transform:translate(-50%,-50%) scale(1.1)}
+.fi{display:block;font-size:min(5vh,2rem);line-height:1.2}.fl2{display:block;font-weight:800;font-size:.78em}
+.flpk{position:absolute;transform:translate(-50%,-135%);background:#e09b00;color:#fff;font-weight:900;border-radius:999px;padding:4px 14px;transition:left .9s ease,top .9s ease,opacity .3s;box-shadow:0 0 14px #ffb300;z-index:3;white-space:nowrap;font-size:.95em}
+.flcap{min-height:3.6em;margin-top:10px;font-weight:700;line-height:1.4}
+.flctl{display:flex;flex-wrap:wrap;justify-content:center}.flctl .bigbtn{margin:4px;padding:10px 18px}
+.asc{text-align:center;letter-spacing:.1em;max-width:260px;display:block;margin:6px auto}
+.ascout{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.ach{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 8px;text-align:center}
+.al{font-size:2em;font-weight:900}.ab{display:flex;gap:2px;font-family:monospace;font-weight:900}
+.ab span{width:1.1em;background:#f1f3f8;border-radius:4px}.ab span.on{background:#ffe27a}.an{font-size:.8em;color:#667;font-weight:700}
+.pxw{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pxg{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(44vw,300px);aspect-ratio:1}
+.px{border:2px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;padding:0}.px.on{background:#222}
+.pxb{font-family:monospace;font-weight:900;font-size:1.2em;line-height:1.35;letter-spacing:.12em}

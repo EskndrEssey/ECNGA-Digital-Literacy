@@ -98,6 +98,7 @@ function render(n, dir = 1){
   }
   $('#stage').innerHTML = h;
   armReveal();
+  window.STEPPER = null;
   if (s.init){ try { s.init($('#stage .art') || $('#stage'), ctx); } catch (e){ console.error(e); } }
   $('#prev').disabled = cur === 0;
   $('#next').textContent = cur === S.length - 1 ? UI.again : UI.next;
@@ -122,7 +123,7 @@ function togglePresent(on){
   try { if (on && !document.fullscreenElement) document.documentElement.requestFullscreen(); if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e){}
   render(cur);
 }
-function next(){ if (revealOne()) return; if (cur === S.length - 1) go(0); else go(cur + 1); }
+function next(){ if (revealOne()) return; if (document.documentElement.classList.contains('present') && window.STEPPER && window.STEPPER.next()) return; if (cur === S.length - 1) go(0); else go(cur + 1); }
 function prev(){ if (cur > 0) go(cur - 1); }
 
 /* read aloud */

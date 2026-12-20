@@ -140,6 +140,7 @@ W.steps = function(title, steps){
     art: wrap(`<div class="wgt">${title}</div><ol class="stl">${steps.map((t, i) => `<li class="st" style="display:none"><span class="sn">${i + 1}</span><span>${t}</span></li>`).join('')}</ol><button class="bigbtn sn2">${UI.showStep(1)}</button>`),
     init(el){
       let n = 0; const li = el.querySelectorAll('.st'), b = el.querySelector('.sn2');
+      window.STEPPER = { next: () => { if (n >= li.length) return false; b.click(); return true; } };
       b.onclick = () => {
         if (n < li.length){ li[n].style.display = 'flex'; n++; }
         b.textContent = n < li.length ? UI.showStep(n + 1) : UI.allSteps;
@@ -191,9 +192,10 @@ W.target = function(title, n, dbl){
 
 
 /* ---------- binary lamps: tap the bits, see the number ---------- */
-W.bits = function(title, goals){
+W.bits = function(title, goals, nb){
+  nb = nb || 4; const vals = Array.from({length: nb}, (_, i) => 2 ** (nb - 1 - i));
   return {
-    art: wrap(`<div class="wgt">${title}</div><div class="bgoal"></div><div class="bits">${[8,4,2,1].map(v => `<button class="bit" data-v="${v}" aria-label="bit worth ${v}"><span class="bl">0</span><span class="bv">${v}</span></button>`).join('')}</div><div class="bsum">0</div><button class="bigbtn alt bnext">Next challenge ▶</button><div class="fb bfb"></div>`),
+    art: wrap(`<div class="wgt">${title}</div><div class="bgoal"></div><div class="bits">${vals.map(v => `<button class="bit" data-v="${v}" aria-label="bit worth ${v}"><span class="bl">0</span><span class="bv">${v}</span></button>`).join('')}</div><div class="bsum">0</div><button class="bigbtn alt bnext">Next challenge ▶</button><div class="fb bfb"></div>`),
     init(el){
       const bs = el.querySelectorAll('.bit'), sum = el.querySelector('.bsum'), g = el.querySelector('.bgoal'), fb = el.querySelector('.bfb'), nx = el.querySelector('.bnext');
       let gi = 0;
@@ -207,6 +209,67 @@ W.bits = function(title, goals){
       });
       nx.onclick = () => { if (gi < goals.length){ gi++; bs.forEach(b => { b.classList.remove('on'); b.querySelector('.bl').textContent = '0'; }); sum.textContent = 0; fb.textContent = ''; show(); } };
       show();
+    }
+  };
+};
+
+
+/* ---------- animated flow: a packet travels between parts; the teacher steps through ---------- */
+W.flow = function(title, o){
+  const nodes = o.nodes, steps = o.steps, N = steps.length;
+  const edges = [...new Set(steps.filter(s => s.from && s.to).map(s => s.from + '>' + s.to))].map(k => { const [a, b] = k.split('>'); const A = nodes.find(n => n.id === a), B = nodes.find(n => n.id === b); return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`; }).join('');
+  return {
+    art: wrap(`<div class="wgt">${title}</div><div class="fl"><svg class="flsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${edges}</svg>${nodes.map(n => `<div class="fln" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%"><span class="fi">${n.icon}</span><span class="fl2">${n.label}</span></div>`).join('')}<div class="flpk" style="opacity:0"></div></div><div class="flcap">Press <b>Next step</b> to begin.</div><div class="flctl"><button class="bigbtn flnext">Next step ▶</button><button class="bigbtn alt flplay">▶ Play all</button><button class="bigbtn alt flre">↺ Restart</button></div>`),
+    init(el){
+      const pk = el.querySelector('.flpk'), cap = el.querySelector('.flcap'), nb = el.querySelector('.flnext');
+      let i = 0, timer = null;
+      const nd = id => el.querySelector(`.fln[data-id="${id}"]`);
+      const at = (id, tr) => { const n = nodes.find(x => x.id === id); pk.style.transition = tr ? '' : 'none'; pk.style.left = n.x + '%'; pk.style.top = n.y + '%'; };
+      const show = k => {
+        const s = steps[k];
+        el.querySelectorAll('.fln').forEach(x => x.classList.remove('hl'));
+        (s.hl || [s.to || s.from]).forEach(id => id && nd(id) && nd(id).classList.add('hl'));
+        cap.innerHTML = `<b>Step ${k + 1} of ${N}.</b> ${s.cap}`;
+        if (s.pk !== undefined && s.pk !== null){
+          pk.textContent = s.pk; pk.style.opacity = 1;
+          if (s.from){ at(s.from, false); pk.offsetWidth; }
+          if (s.to) at(s.to, true);
+        } else pk.style.opacity = 0;
+      };
+      const next = () => { if (i >= N) return false; show(i++); nb.textContent = i >= N ? '✅ Done' : 'Next step ▶'; return true; };
+      const reset = () => { clearTimeout(timer); i = 0; pk.style.opacity = 0; el.querySelectorAll('.fln').forEach(x => x.classList.remove('hl')); cap.innerHTML = 'Press <b>Next step</b> to begin.'; nb.textContent = 'Next step ▶'; };
+      nb.onclick = () => { clearTimeout(timer); if (!next()) reset(); };
+      el.querySelector('.flre').onclick = reset;
+      el.querySelector('.flplay').onclick = () => { reset(); const tick = () => { if (!el.isConnected) return; if (next()) timer = setTimeout(tick, 2800); }; tick(); };
+      window.STEPPER = { next: () => (i < N ? next() : false) };
+    }
+  };
+};
+
+/* ---------- type a word, see its bits ---------- */
+W.ascii = function(title, start){
+  return {
+    art: wrap(`<div class="wgt">${title}</div><input class="typebox asc" maxlength="6" value="${start || 'Hi'}" aria-label="Type a short word"><div class="ascout"></div><div class="fb good">Every letter is stored as 8 bits (one byte).</div>`),
+    init(el){
+      const inp = el.querySelector('.asc'), out = el.querySelector('.ascout');
+      const draw = () => { out.innerHTML = [...inp.value].map(ch => { const c = ch.charCodeAt(0); if (c > 127) return ''; const b = c.toString(2).padStart(8, '0'); return `<div class="ach"><div class="al">${ch === ' ' ? '␣' : esc(ch)}</div><div class="ab">${[...b].map(x => `<span class="${x === '1' ? 'on' : ''}">${x}</span>`).join('')}</div><div class="an">${c}</div></div>`; }).join(''); };
+      inp.oninput = draw; draw();
+    }
+  };
+};
+
+/* ---------- pixel picture: click squares, see the 0s and 1s ---------- */
+W.pixels = function(title){
+  const smile = ['00111100','01000010','10100101','10000001','10100101','10011001','01000010','00111100'];
+  return {
+    art: wrap(`<div class="wgt">${title}</div><div class="pxw"><div class="pxg">${Array.from({length: 64}, (_, i) => `<button class="px" data-i="${i}" aria-label="pixel ${i + 1}"></button>`).join('')}</div><div class="pxb"></div></div><div class="flctl"><button class="bigbtn alt pxs">😀 Show a smile</button><button class="bigbtn alt pxc">🗑 Clear</button></div><div class="fb good">A picture is a grid of tiny squares called pixels. Black = 1, white = 0.</div>`),
+    init(el){
+      const px = [...el.querySelectorAll('.px')], out = el.querySelector('.pxb');
+      const draw = () => { out.innerHTML = [0,1,2,3,4,5,6,7].map(r => `<div>${px.slice(r * 8, r * 8 + 8).map(p => p.classList.contains('on') ? '1' : '0').join('')}</div>`).join(''); };
+      px.forEach(p => p.onclick = () => { p.classList.toggle('on'); draw(); });
+      el.querySelector('.pxc').onclick = () => { px.forEach(p => p.classList.remove('on')); draw(); };
+      el.querySelector('.pxs').onclick = () => { smile.join('').split('').forEach((v, i) => px[i].classList.toggle('on', v === '1')); draw(); };
+      draw();
     }
   };
 };
